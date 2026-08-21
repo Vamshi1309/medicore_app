@@ -1,5 +1,7 @@
+import 'package:dio/dio.dart';
 import 'package:frontend/core/network/api_client.dart';
 import 'package:frontend/core/network/api_constants.dart';
+import 'package:frontend/core/network/api_exception.dart';
 import 'package:frontend/core/network/api_response.dart';
 import 'package:frontend/features/patient/dashboard/data/models/appointment_response.dart';
 
@@ -11,15 +13,23 @@ class AppointmentRepository {
   Future<ApiResponse<List<AppointmentResponse>>> getPatientAppointments(
     String patientId,
   ) async {
-    final response = await apiClient.get(
-      ApiConstants.getAppointmentsByPatientId(patientId),
-    );
+    try {
+      final response = await apiClient.get(
+        ApiConstants.getAppointmentsByPatientId(patientId),
+      );
 
-    return ApiResponse.fromJson(
-      response.data,
-      (data) => (data as List)
-          .map((e) => AppointmentResponse.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    );
+      return ApiResponse.fromJson(
+        response.data,
+        (data) => (data as List)
+            .map((e) => AppointmentResponse.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      );
+    } on DioException catch (e) {
+      if (e.error is ApiException) {
+        throw e.error as ApiException;
+      }
+
+      throw ApiException(message: "Something went wrong");
+    }
   }
 }
