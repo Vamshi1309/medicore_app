@@ -25,7 +25,15 @@ class PharmacyRepository {
             .toList(),
       );
     } on DioException catch (e) {
-      if (e is ApiException) {
+      // If backend returned an ApiResponse with a message
+      if (e.response?.data != null) {
+        final data = e.response!.data;
+
+        throw ApiException(message: data['message'] ?? "Something went wrong");
+      }
+
+      // Already converted elsewhere
+      if (e.error is ApiException) {
         throw e.error as ApiException;
       }
 
