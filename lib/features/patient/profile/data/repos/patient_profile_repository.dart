@@ -13,7 +13,7 @@ class PatientProfileRepository {
 
   Future<ApiResponse<PatientProfileResponse>> getPatientProfile() async {
     try {
-      final response = await apiClient.get(ApiConstants.getPatientProfile);
+      final response = await apiClient.get(ApiConstants.patientProfile);
 
       return ApiResponse.fromJson(
         response.data,
@@ -39,7 +39,7 @@ class PatientProfileRepository {
   ) async {
     try {
       final response = await apiClient.put(
-        ApiConstants.getPatientProfile,
+        ApiConstants.patientProfile,
         data: request.toJson(),
       );
 
