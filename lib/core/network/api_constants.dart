@@ -66,7 +66,7 @@ class ApiConstants {
       '$labReports/appointment/$appointmentId';
 
   //Pharmacy endpoints
-  static String dispenseMedicine = '/pharmacy/dispence';
+  static String dispenseMedicine = '/pharmacy/dispense';
   static String getDispenseHistoryByPatientId(String patientId) =>
       "/pharmacy/history/patient/$patientId";
   static String getDispenseHistoryByPharmacistId(String pharmacistId) =>

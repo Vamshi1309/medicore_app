@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/network/api_exception.dart';
 import 'package:frontend/features/auth/presentation/providers/auth_provider.dart';
@@ -15,13 +16,41 @@ class DoctorProfileNotifier extends AsyncNotifier<DoctorProfileResponse> {
   Future<DoctorProfileResponse> build() async {
     doctorProfileRepo = ref.watch(doctorProfileRepoProvider);
 
-    final response = await doctorProfileRepo.getMyProfile();
+    debugPrint('========== GET DOCTOR PROFILE API ==========');
+    debugPrint('[GET PROFILE] API CALL STARTED');
 
-    if (response.data == null) {
-      throw ApiException(message: response.message);
+    try {
+      final response = await doctorProfileRepo.getMyProfile();
+
+      debugPrint('[GET PROFILE] API CALL COMPLETED');
+      debugPrint('[GET PROFILE] Success: ${response.success}');
+      debugPrint('[GET PROFILE] Message: ${response.message}');
+      debugPrint('[GET PROFILE] Data: ${response.data}');
+
+      if (response.data == null) {
+        debugPrint('[GET PROFILE] DATA IS NULL');
+
+        throw ApiException(message: response.message);
+      }
+
+      final data = response.data!;
+
+      debugPrint('---------- PROFILE RESPONSE DATA ----------');
+      debugPrint('Name: ${data.name}');
+      debugPrint('Email: ${data.email}');
+      debugPrint('Phone: ${data.phoneNumber}');
+      debugPrint('Specialization: ${data.specialization}');
+      debugPrint('Qualification: ${data.qualification}');
+      debugPrint('Experience: ${data.experienceInYears}');
+      debugPrint('------------------------------------------');
+
+      return data;
+    } catch (e, stackTrace) {
+      debugPrint('[GET PROFILE] API ERROR: $e');
+      debugPrint('[GET PROFILE] STACK TRACE: $stackTrace');
+
+      rethrow;
     }
-
-    return response.data!;
   }
 
   Future<DoctorProfileResponse> updateMyProfile(
