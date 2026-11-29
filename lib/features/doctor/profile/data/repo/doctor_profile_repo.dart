@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:frontend/core/network/api_client.dart';
 import 'package:frontend/core/network/api_constants.dart';
 import 'package:frontend/core/network/api_exception.dart';
@@ -13,13 +14,44 @@ class DoctorProfileRepo {
 
   Future<ApiResponse<DoctorProfileResponse>> getMyProfile() async {
     try {
+      debugPrint('========== GET DOCTOR PROFILE REPOSITORY ==========');
+      debugPrint('[GET PROFILE] Endpoint: ${ApiConstants.doctorProfile}');
+      debugPrint('[GET PROFILE] Sending GET request...');
+
       final response = await apiClient.get(ApiConstants.doctorProfile);
 
-      return ApiResponse.fromJson(
+      debugPrint('[GET PROFILE] HTTP Status: ${response.statusCode}');
+      debugPrint('[GET PROFILE] Raw Response: ${response.data}');
+
+      final parsedResponse = ApiResponse.fromJson(
         response.data,
         (data) => DoctorProfileResponse.fromJson(data as Map<String, dynamic>),
       );
+
+      debugPrint('[GET PROFILE] Parsed Success: ${parsedResponse.success}');
+      debugPrint('[GET PROFILE] Parsed Message: ${parsedResponse.message}');
+      debugPrint('[GET PROFILE] Parsed Data: ${parsedResponse.data}');
+
+      if (parsedResponse.data != null) {
+        final profile = parsedResponse.data!;
+
+        debugPrint('---------- PARSED PROFILE ----------');
+        debugPrint('Name: ${profile.name}');
+        debugPrint('Email: ${profile.email}');
+        debugPrint('Phone: ${profile.phoneNumber}');
+        debugPrint('Specialization: ${profile.specialization}');
+        debugPrint('Qualification: ${profile.qualification}');
+        debugPrint('Experience: ${profile.experienceInYears}');
+        debugPrint('-----------------------------------');
+      }
+
+      return parsedResponse;
     } on DioException catch (e) {
+      debugPrint('[GET PROFILE] DIO ERROR');
+      debugPrint('[GET PROFILE] Error: ${e.message}');
+      debugPrint('[GET PROFILE] Status: ${e.response?.statusCode}');
+      debugPrint('[GET PROFILE] Error Response: ${e.response?.data}');
+
       if (e.response?.data != null) {
         final data = e.response!.data;
 

@@ -24,15 +24,35 @@ class _DoctorProfileScreenState extends ConsumerState<DoctorProfileScreen> {
   void initState() {
     super.initState();
 
-    ref.listenManual(doctorProfileProvider, (prev, next) {
-      next.whenOrNull(
-        error: (err, _) {
-          final message = err.toString();
+    debugPrint('========== GET DOCTOR PROFILE INITSTATE ==========');
 
-          AppSnackBar.error(context, message);
+    ref.listenManual(doctorProfileProvider, (prev, next) {
+      debugPrint('========== GET DOCTOR PROFILE LISTENER ==========');
+
+      debugPrint('Previous State: $prev');
+      debugPrint('Next State: $next');
+
+      next.whenOrNull(
+        loading: () {
+          debugPrint('[GET DOCTOR PROFILE] LOADING');
+        },
+        data: (data) {
+          debugPrint('[GET DOCTOR PROFILE] SUCCESS');
+          debugPrint('Name: ${data.name}');
+          debugPrint('Email: ${data.email}');
+          debugPrint('Phone: ${data.phoneNumber}');
+          debugPrint('Specialization: ${data.specialization}');
+          debugPrint('Qualification: ${data.qualification}');
+          debugPrint('Experience: ${data.experienceInYears}');
+        },
+        error: (err, stackTrace) {
+          debugPrint('[GET DOCTOR PROFILE] ERROR: $err');
+          debugPrint('StackTrace: $stackTrace');
+
+          AppSnackBar.error(context, err.toString());
         },
       );
-    });
+    }, fireImmediately: true);
   }
 
   @override
@@ -59,25 +79,37 @@ class _DoctorProfileScreenState extends ConsumerState<DoctorProfileScreen> {
                   SizedBox(height: 15),
                   doctorProfileAsync.when(
                     error: (err, _) {
+                      debugPrint('[GET DOCTOR PROFILE] ERROR: $err');
+
                       return ErrorState(
                         title: "Error",
                         subtitle: err.toString(),
                       );
                     },
-                    loading: () => const CircularProgressIndicator(),
+                    loading: () {
+                      debugPrint('[GET DOCTOR PROFILE] LOADING');
+
+                      return const CircularProgressIndicator();
+                    },
                     data: (data) {
+                      debugPrint('========== GET DOCTOR PROFILE ==========');
+                      debugPrint('Name: ${data.name}');
+                      debugPrint('Email: ${data.email}');
+                      debugPrint('Phone: ${data.phoneNumber}');
+                      debugPrint('Specialization: ${data.specialization}');
+                      debugPrint('Qualification: ${data.qualification}');
+                      debugPrint('Experience: ${data.experienceInYears}');
+                      debugPrint('========================================');
+
                       return InfoSectionCard(
                         icon: LucideIcons.briefcaseMedical,
                         title: 'Medical Details',
                         rows: [
                           InfoRowData(label: 'Doctor ID', value: doctorId),
-                          // From authProvider
                           InfoRowData(
                             label: 'Specialization',
                             value: data.specialization,
                           ),
-
-                          // From authProvider
                           InfoRowData(
                             label: 'Qualification',
                             value: data.qualification,
