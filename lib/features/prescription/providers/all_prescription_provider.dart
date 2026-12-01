@@ -6,18 +6,18 @@ import 'package:frontend/features/prescription/providers/prescription_repo_provi
 
 final getAllPrescriptionsProvider =
     FutureProvider.autoDispose<List<PrescriptionResponse>>((ref) async {
-  final authState = ref.watch(authProvider);
+      final authState = ref.watch(authProvider);
 
-  if (!authState.isAuthenticated || authState.user == null) {
-    return const [];
-  }
+      if (!authState.isAuthenticated || authState.user == null) {
+        return const [];
+      }
 
-  final repo = ref.watch(prescriptionRepoProvider);
-  final response = await repo.getAllPrescriptions();
+      final repo = ref.watch(prescriptionRepoProvider);
+      final response = await repo.getAllPrescriptions();
 
-  if (!response.success) {
-    throw ApiException(message: response.message);
-  }
+      if (!response.success) {
+        throw ApiException(message: response.message);
+      }
 
-  return response.data ?? const [];
-});
+      return response.data ?? const [];
+    });

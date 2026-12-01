@@ -6,21 +6,20 @@ import 'package:frontend/features/pharmacy/providers/pharmacy_repo_provider.dart
 
 final pharmacistDispenceHistoryProvider =
     FutureProvider.autoDispose<List<DispenseResponse>>((ref) async {
-  final authState = ref.watch(authProvider);
+      final authState = ref.watch(authProvider);
 
-  if (!authState.isAuthenticated || authState.user == null) {
-    return const [];
-  }
+      if (!authState.isAuthenticated || authState.user == null) {
+        return const [];
+      }
 
-  final pharmacyRepository = ref.watch(pharmacyRepoProvider);
+      final pharmacyRepository = ref.watch(pharmacyRepoProvider);
 
-  final response = await pharmacyRepository.getDispenseHistoryByPharmacistId(
-    authState.user!.id,
-  );
+      final response = await pharmacyRepository
+          .getDispenseHistoryByPharmacistId(authState.user!.id);
 
-  if (!response.success) {
-    throw ApiException(message: response.message);
-  }
+      if (!response.success) {
+        throw ApiException(message: response.message);
+      }
 
-  return response.data ?? const [];
-});
+      return response.data ?? const [];
+    });

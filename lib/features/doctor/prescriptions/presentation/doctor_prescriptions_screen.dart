@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/network/api_exception.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/widgets/app_snackbar.dart';
 import 'package:frontend/core/widgets/error_state.dart';
 import 'package:frontend/features/doctor/prescriptions/widgets/doctor_prescription_card.dart';
@@ -92,7 +93,7 @@ class _DoctorsAppointmentsScreenState
                           child: DoctorsPrescriptionCard(
                             patientName: prescription.patientName,
                             reason: prescription.notes ?? "",
-                            date: _formatDate(prescription.createdAt),
+                            date: formatDate(prescription.createdAt),
                             medicineCount: prescription.items.length,
                             onDownload: () => downloadAndOpenPrescription(
                               prescription.prescriptionId,
@@ -134,10 +135,4 @@ class _DoctorsAppointmentsScreenState
       AppSnackBar.error(context, message);
     }
   }
-}
-
-String _formatDate(DateTime date) {
-  return '${date.day.toString().padLeft(2, '0')}/'
-      '${date.month.toString().padLeft(2, '0')}/'
-      '${date.year}';
 }

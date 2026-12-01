@@ -3,9 +3,9 @@ enum DispensingStatus {
   completed;
 
   String get apiValue => switch (this) {
-        DispensingStatus.pending => 'PENDING',
-        DispensingStatus.completed => 'COMPLETED',
-      };
+    DispensingStatus.pending => 'PENDING',
+    DispensingStatus.completed => 'COMPLETED',
+  };
 
   static DispensingStatus fromApi(String? value) {
     return switch (value?.toUpperCase()) {

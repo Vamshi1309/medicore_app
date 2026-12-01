@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Plain HTTP is blocked except for the hosts below.
+    Keep this list in sync with the host in ApiConstants.baseUrl
+    (lib/core/network/api_constants.dart).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- Backend API server -->
+        <domain includeSubdomains="false">16.113.33.159</domain>
+        <!-- Local backend (adb reverse) and Android emulator host -->
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>

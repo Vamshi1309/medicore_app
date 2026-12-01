@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/network/api_exception.dart';
 import 'package:frontend/core/widgets/app_snackbar.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
@@ -143,7 +144,7 @@ class _RadiologistEditProfileScreenState
                       name: name,
                       role: role,
                       isEditable: true,
-                      avatarLetter: radiologistInitials(name),
+                      avatarLetter: getInitials(name),
                     ),
 
                     const SizedBox(height: 18),

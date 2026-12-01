@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/constants/app_sizes.dart';
 import 'package:frontend/core/router/app_routes.dart';
 import 'package:frontend/core/theme/app_colors.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/widgets/app_snackbar.dart';
 import 'package:frontend/core/widgets/error_state.dart';
 import 'package:frontend/core/widgets/status_badge.dart';
@@ -337,9 +338,9 @@ class _DoctorDashboardState extends ConsumerState<DoctorDashboard> {
         final isConfirmed =
             nextAppointment.status == AppointmentStatus.confirmed;
 
-        final initials = _getInitials(nextAppointment.patientName);
+        final initials = getInitials(nextAppointment.patientName);
 
-        final time = _getTime(nextAppointment.scheduledAt);
+        final time = formatTime(nextAppointment.scheduledAt);
 
         return Container(
           width: double.infinity,
@@ -569,9 +570,9 @@ class _DoctorDashboardState extends ConsumerState<DoctorDashboard> {
           return Padding(
             padding: const EdgeInsets.only(bottom: AppSizes.sm),
             child: _scheduleItem(
-              initials: _getInitials(appointment.patientName),
+              initials: getInitials(appointment.patientName),
               name: appointment.patientName,
-              time: _getTime(appointment.scheduledAt),
+              time: formatTime(appointment.scheduledAt),
               desc: appointment.notes,
               status: appointment.status,
             ),
@@ -647,26 +648,5 @@ class _DoctorDashboardState extends ConsumerState<DoctorDashboard> {
         ],
       ),
     );
-  }
-
-  String _getTime(DateTime date) {
-    final hour = date.hour % 12 == 0 ? 12 : date.hour % 12;
-    final minute = date.minute.toString().padLeft(2, '0');
-    final period = date.hour >= 12 ? 'PM' : 'AM';
-
-    return '$hour:$minute $period';
-  }
-
-  String _getInitials(String name) {
-    String ans = "";
-    List<String> names = name.split(" ");
-    if (names.length > 1) {
-      ans += names.elementAt(0)[0];
-      ans += names.elementAt(1)[0];
-    } else {
-      ans += names.elementAt(0)[0];
-    }
-
-    return ans.toUpperCase();
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/network/api_exception.dart';
 import 'package:frontend/core/theme/app_colors.dart';
 import 'package:frontend/core/widgets/app_card.dart';
@@ -102,7 +103,9 @@ class _RadiologistReportsScreenState
               data: (reports) {
                 final items = _filtered(reports);
                 if (reports.isEmpty) {
-                  return const _MessageState(message: 'No reports uploaded yet');
+                  return const _MessageState(
+                    message: 'No reports uploaded yet',
+                  );
                 }
                 if (items.isEmpty) return _buildEmptyState();
 
@@ -116,8 +119,9 @@ class _RadiologistReportsScreenState
                     final report = items[index];
                     return _ReportCard(
                       report: report,
-                      avatarColor: radiologistAvatarColors[
-                          index % radiologistAvatarColors.length],
+                      avatarColor:
+                          radiologistAvatarColors[index %
+                              radiologistAvatarColors.length],
                       onTap: () => _showDetails(report, index),
                     );
                   },
@@ -177,11 +181,19 @@ class _RadiologistReportsScreenState
       decoration: InputDecoration(
         hintText: 'Search by patient name',
         hintStyle: const TextStyle(color: _textGrey, fontSize: 16),
-        prefixIcon: const Icon(Icons.search_rounded, color: _textGrey, size: 20),
+        prefixIcon: const Icon(
+          Icons.search_rounded,
+          color: _textGrey,
+          size: 20,
+        ),
         suffixIcon: _query.isEmpty
             ? null
             : IconButton(
-                icon: const Icon(Icons.close_rounded, color: _textGrey, size: 20),
+                icon: const Icon(
+                  Icons.close_rounded,
+                  color: _textGrey,
+                  size: 20,
+                ),
                 onPressed: () {
                   _searchController.clear();
                   setState(() => _query = '');
@@ -189,7 +201,10 @@ class _RadiologistReportsScreenState
               ),
         filled: true,
         fillColor: Colors.white,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 18,
+          vertical: 16,
+        ),
         border: border(_border),
         enabledBorder: border(_border),
         focusedBorder: border(AppColors.primary, 1.5),
@@ -297,9 +312,10 @@ class _RadiologistReportsScreenState
               Row(
                 children: [
                   _Avatar(
-                    initials: radiologistInitials(report.patientName),
-                    color: radiologistAvatarColors[
-                        index % radiologistAvatarColors.length],
+                    initials: getInitials(report.patientName),
+                    color:
+                        radiologistAvatarColors[index %
+                            radiologistAvatarColors.length],
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -318,8 +334,11 @@ class _RadiologistReportsScreenState
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          formatRadiologistDate(report.createdAt),
-                          style: const TextStyle(color: _textGrey, fontSize: 12),
+                          formatShortDate(report.createdAt),
+                          style: const TextStyle(
+                            color: _textGrey,
+                            fontSize: 12,
+                          ),
                         ),
                       ],
                     ),
@@ -463,7 +482,11 @@ class _MessageState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.description_outlined, size: 32, color: Color(0xFF6B7280)),
+            const Icon(
+              Icons.description_outlined,
+              size: 32,
+              color: Color(0xFF6B7280),
+            ),
             const SizedBox(height: 6),
             Text(
               message,
@@ -532,7 +555,7 @@ class _ReportCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _Avatar(
-            initials: radiologistInitials(report.patientName),
+            initials: getInitials(report.patientName),
             color: avatarColor,
           ),
           const SizedBox(width: 12),
@@ -556,7 +579,7 @@ class _ReportCard extends StatelessWidget {
                     _typeBadge(typeLabel),
                     const SizedBox(width: 8),
                     Text(
-                      formatRadiologistDate(report.createdAt),
+                      formatShortDate(report.createdAt),
                       style: const TextStyle(
                         color: Color(0xFF6B7280),
                         fontSize: 12,

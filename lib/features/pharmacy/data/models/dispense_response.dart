@@ -38,9 +38,8 @@ class DispenseResponse {
       dispensedByName: json['dispensedByName'] as String,
       items: (json['items'] as List<dynamic>)
           .map(
-            (item) => DispenseItemResponse.fromJson(
-              item as Map<String, dynamic>,
-            ),
+            (item) =>
+                DispenseItemResponse.fromJson(item as Map<String, dynamic>),
           )
           .toList(),
       totalAmount: (json['totalAmount'] as num).toDouble(),

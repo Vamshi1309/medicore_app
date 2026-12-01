@@ -61,9 +61,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       SizedBox(height: 20),
                       AppCard(
                         child: isStaff
-                            ? StaffLoginForm(
-                                onLogin: onTapStaffLogin,
-                              )
+                            ? StaffLoginForm(onLogin: onTapStaffLogin)
                             : PatientLoginForm(
                                 showOtp: showOtp,
                                 onLogin: onTapLogin,

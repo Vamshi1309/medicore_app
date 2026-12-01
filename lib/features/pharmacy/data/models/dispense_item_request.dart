@@ -8,9 +8,6 @@ class DispenseItemRequest {
   });
 
   Map<String, dynamic> toJson() {
-    return {
-      'medicineId': medicineId,
-      'quantityDispensed': quantityDispensed,
-    };
+    return {'medicineId': medicineId, 'quantityDispensed': quantityDispensed};
   }
 }

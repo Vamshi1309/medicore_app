@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "462372905842",
-    "project_id": "medicore-eefb6",
-    "storage_bucket": "medicore-eefb6.firebasestorage.app"
+    "project_number": "293973788858",
+    "project_id": "medicore-3ae59",
+    "storage_bucket": "medicore-3ae59.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:462372905842:android:5634717508e5d4b731f3eb",
+        "mobilesdk_app_id": "1:293973788858:android:9040d51f50db6547a99a83",
         "android_client_info": {
-          "package_name": "com.example.frontend"
+          "package_name": "com.medicore.app"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBs1qI3EJm4ik_4P0KPjwZZ1B9WdUDnUCI"
+          "current_key": "AIzaSyCgsw62bWSUuNIL0dQgD1sO3HDD4jlLOo8"
         }
       ],
       "services": {

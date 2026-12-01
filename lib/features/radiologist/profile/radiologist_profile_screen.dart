@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/network/api_exception.dart';
 import 'package:frontend/core/router/app_routes.dart';
 import 'package:frontend/features/auth/presentation/providers/auth_provider.dart';
@@ -94,7 +95,7 @@ class _StatusScaffold extends StatelessWidget {
               name: name,
               role: role,
               isEditable: false,
-              avatarLetter: radiologistInitials(name),
+              avatarLetter: getInitials(name),
             ),
             Expanded(child: Center(child: child)),
           ],
@@ -141,7 +142,7 @@ class _ProfileBody extends StatelessWidget {
                       role: role,
                       isEditable: false,
                       subtitle: radiologistDisplay(profile.labSection),
-                      avatarLetter: radiologistInitials(name),
+                      avatarLetter: getInitials(name),
                     ),
                     const SizedBox(height: 18),
                     Padding(
@@ -149,7 +150,9 @@ class _ProfileBody extends StatelessWidget {
                       child: Container(
                         width: double.infinity,
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 14),
+                          horizontal: 16,
+                          vertical: 14,
+                        ),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(18),
@@ -175,17 +178,22 @@ class _ProfileBody extends StatelessWidget {
                             const SizedBox(height: 12),
                             Container(
                               padding: const EdgeInsets.symmetric(
-                                  vertical: 10, horizontal: 10),
+                                vertical: 10,
+                                horizontal: 10,
+                              ),
                               decoration: BoxDecoration(
                                 color: const Color(0xFFF6F8FB),
                                 borderRadius: BorderRadius.circular(12),
-                                border:
-                                    Border.all(color: const Color(0xFFE2E8F0)),
+                                border: Border.all(
+                                  color: const Color(0xFFE2E8F0),
+                                ),
                               ),
                               child: _DetailRow(
                                 icon: Icons.description_outlined,
                                 label: 'Certification',
-                                value: radiologistDisplay(profile.certification),
+                                value: radiologistDisplay(
+                                  profile.certification,
+                                ),
                               ),
                             ),
                           ],
@@ -198,7 +206,9 @@ class _ProfileBody extends StatelessWidget {
                       child: Container(
                         width: double.infinity,
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 18, vertical: 8),
+                          horizontal: 18,
+                          vertical: 8,
+                        ),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(18),
@@ -302,10 +312,7 @@ class _DetailRow extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: const TextStyle(
-                  color: Color(0xFF6B7280),
-                  fontSize: 12,
-                ),
+                style: const TextStyle(color: Color(0xFF6B7280), fontSize: 12),
               ),
               const SizedBox(height: 2),
               Text(

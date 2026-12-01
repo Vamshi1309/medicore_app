@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/router/app_routes.dart';
 import 'package:frontend/core/theme/app_colors.dart';
@@ -6,7 +7,6 @@ import 'package:frontend/core/widgets/primary_button.dart';
 import 'package:frontend/features/patient/dashboard/presentation/providers/appointment_booking_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:intl/intl.dart';
 
 class SelectTimeStep extends ConsumerStatefulWidget {
   const SelectTimeStep({super.key});
@@ -78,7 +78,7 @@ class _SelectTimeStepState extends ConsumerState<SelectTimeStep> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    DateFormat('EEE, MMMM d, yyyy').format(selectedDate),
+                    formatFullDate(selectedDate),
                     style: const TextStyle(
                       color: AppColors.primary,
                       fontWeight: FontWeight.w600,

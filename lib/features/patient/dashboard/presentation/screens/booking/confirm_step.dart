@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/router/app_routes.dart';
 import 'package:frontend/core/widgets/app_card.dart';
@@ -12,7 +13,6 @@ import 'package:frontend/features/appointment/providers/appointment_provider.dar
 import 'package:frontend/features/patient/dashboard/presentation/providers/get_all_doctors_provider.dart';
 import 'package:frontend/features/patient/dashboard/widgets/doctor_card.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 enum ConfirmBookingUiState { review, loading, success, error }
@@ -118,9 +118,7 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
                 _buildCardRow(
                   icon: LucideIcons.calendar,
                   label: "Date",
-                  value: DateFormat(
-                    'EEE, MMMM d, yyyy',
-                  ).format(bookingState.selectedDate!),
+                  value: formatFullDate(bookingState.selectedDate!),
                 ),
                 Divider(height: 20, color: Colors.grey.shade300),
                 _buildCardRow(
@@ -270,7 +268,9 @@ class _SuccessView extends StatelessWidget {
 
           Text(
             "Appointment Booked!",
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(
+              context,
+            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
           ),
 
           const SizedBox(height: 8),
@@ -278,7 +278,10 @@ class _SuccessView extends StatelessWidget {
           Text(
             "Your appointment has been sent for confirmation.",
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.grey.shade600,fontWeight: FontWeight.w600),
+            style: TextStyle(
+              color: Colors.grey.shade600,
+              fontWeight: FontWeight.w600,
+            ),
           ),
 
           const SizedBox(height: 24),
@@ -287,14 +290,8 @@ class _SuccessView extends StatelessWidget {
             child: Column(
               children: [
                 _row("Doctor", appointment.doctorName),
-                _row(
-                  "Date",
-                  DateFormat("MMMM d, yyyy").format(appointment.scheduledAt),
-                ),
-                _row(
-                  "Time",
-                  DateFormat("hh:mm a").format(appointment.scheduledAt),
-                ),
+                _row("Date", formatLongDate(appointment.scheduledAt)),
+                _row("Time", formatTime(appointment.scheduledAt)),
                 _row(
                   "Status",
                   appointmentStatusToString(appointment.status),

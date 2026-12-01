@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/providers/go_router_provider.dart';
 import 'package:frontend/core/router/app_routes.dart';
@@ -103,9 +104,11 @@ class _ReceptionistProfileScreenState
                 role: authState.user?.role.name ?? 'Receptionist',
                 subtitle: profile.email,
                 showRoleBadge: true,
-                avatarLetter: (authState.user?.name.isNotEmpty == true)
-                    ? authState.user!.name[0].toUpperCase()
-                    : 'R',
+                avatarLetter: getInitials(
+                  authState.user?.name,
+                  maxLetters: 1,
+                  fallback: 'R',
+                ),
                 isEditable: false,
               ),
               const SizedBox(height: 14),

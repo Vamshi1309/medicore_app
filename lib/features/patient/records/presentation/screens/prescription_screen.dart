@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/network/api_exception.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/widgets/app_snackbar.dart';
 import 'package:frontend/core/widgets/empty_state.dart';
 import 'package:frontend/features/prescription/providers/prescription_provider.dart';
@@ -118,12 +119,6 @@ class _PrescriptionsScreenState extends ConsumerState<PrescriptionsScreen> {
         },
       ),
     );
-  }
-
-  String formatDate(DateTime dateTime) {
-    return '${dateTime.day.toString().padLeft(2, '0')}/'
-        '${dateTime.month.toString().padLeft(2, '0')}/'
-        '${dateTime.year}';
   }
 
   Future<void> downloadAndOpenPrescription(String prescriptionId) async {

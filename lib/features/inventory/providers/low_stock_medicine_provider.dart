@@ -4,8 +4,7 @@ import 'package:frontend/features/inventory/data/models/medicine_response.dart';
 import 'package:frontend/features/inventory/data/repo/inventory_repo.dart';
 import 'package:frontend/features/inventory/providers/inventory_repo_provider.dart';
 
-class LowStockMedicinesNotifier
-    extends AsyncNotifier<List<MedicineResponse>> {
+class LowStockMedicinesNotifier extends AsyncNotifier<List<MedicineResponse>> {
   late InventoryRepository inventoryRepository;
 
   @override
@@ -27,8 +26,9 @@ class LowStockMedicinesNotifier
     try {
       state = const AsyncLoading();
 
-      final response = await inventoryRepository
-          .getLowStockMedicines(threshold);
+      final response = await inventoryRepository.getLowStockMedicines(
+        threshold,
+      );
 
       if (response.data == null) {
         throw ApiException(message: response.message);
@@ -57,8 +57,7 @@ class LowStockMedicinesNotifier
   }
 }
 
-final lowStockMedicinesProvider = AsyncNotifierProvider<
-    LowStockMedicinesNotifier,
-    List<MedicineResponse>>(
-  LowStockMedicinesNotifier.new,
-);
+final lowStockMedicinesProvider =
+    AsyncNotifierProvider<LowStockMedicinesNotifier, List<MedicineResponse>>(
+      LowStockMedicinesNotifier.new,
+    );

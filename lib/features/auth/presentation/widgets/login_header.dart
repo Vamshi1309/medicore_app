@@ -4,10 +4,7 @@ import 'package:frontend/core/theme/app_colors.dart';
 class LoginHeader extends StatelessWidget {
   final String displayText;
 
-  const LoginHeader({
-    super.key,
-    required this.displayText
-  });
+  const LoginHeader({super.key, required this.displayText});
 
   @override
   Widget build(BuildContext context) {
@@ -24,10 +21,7 @@ class LoginHeader extends StatelessWidget {
       child: Stack(
         children: [
           Positioned.fill(
-            child: Image.asset(
-              "assets/images/login_bg.png",
-              fit: BoxFit.cover,
-            ),
+            child: Image.asset("assets/images/login_bg.png", fit: BoxFit.cover),
           ),
           Column(
             mainAxisAlignment: MainAxisAlignment.center,

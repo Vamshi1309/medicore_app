@@ -14,7 +14,9 @@ class PatientPharmacyNotifier extends AsyncNotifier<List<DispenseResponse>> {
 
     final patientId = ref.read(authProvider).user!.id;
 
-    final response = await pharmacyRepository.getDispenseHistoryByPatientId(patientId);
+    final response = await pharmacyRepository.getDispenseHistoryByPatientId(
+      patientId,
+    );
 
     if (!response.success || response.data == null) {
       throw ApiException(message: response.message);

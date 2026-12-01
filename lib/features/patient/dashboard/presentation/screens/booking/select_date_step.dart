@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:frontend/core/router/app_routes.dart';
 import 'package:frontend/core/theme/app_colors.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
@@ -13,8 +13,9 @@ class SelectDateStep extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectedDate =
-        ref.watch(appointmentBookingProvider.select((s) => s.selectedDate));
+    final selectedDate = ref.watch(
+      appointmentBookingProvider.select((s) => s.selectedDate),
+    );
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -23,7 +24,9 @@ class SelectDateStep extends ConsumerWidget {
         children: [
           Text(
             "Select a Date",
-            style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontSize: 22),
+            style: Theme.of(
+              context,
+            ).textTheme.headlineMedium?.copyWith(fontSize: 22),
           ),
           const SizedBox(height: 5),
           const Text(
@@ -48,16 +51,16 @@ class SelectDateStep extends ConsumerWidget {
             child: Theme(
               data: Theme.of(context).copyWith(
                 colorScheme: Theme.of(context).colorScheme.copyWith(
-                      primary: AppColors.primary,      // selected day + header
-                      onPrimary: Colors.white,          // text on selected day
-                      onSurface: Colors.black87,        // default day text
-                    ),
+                  primary: AppColors.primary, // selected day + header
+                  onPrimary: Colors.white, // text on selected day
+                  onSurface: Colors.black87, // default day text
+                ),
                 textTheme: Theme.of(context).textTheme.copyWith(
-                      titleMedium: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 16,
-                      ),
-                    ),
+                  titleMedium: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16,
+                  ),
+                ),
               ),
               child: CalendarDatePicker(
                 initialDate: selectedDate ?? DateTime.now(),
@@ -83,10 +86,14 @@ class SelectDateStep extends ConsumerWidget {
               ),
               child: Row(
                 children: [
-                  const Icon(LucideIcons.calendar, color: AppColors.primary, size: 18),
+                  const Icon(
+                    LucideIcons.calendar,
+                    color: AppColors.primary,
+                    size: 18,
+                  ),
                   const SizedBox(width: 8),
                   Text(
-                    DateFormat('EEE, MMMM d, yyyy').format(selectedDate),
+                    formatFullDate(selectedDate),
                     style: const TextStyle(
                       color: AppColors.primary,
                       fontWeight: FontWeight.w600,
@@ -106,7 +113,9 @@ class SelectDateStep extends ConsumerWidget {
               isTextBold: true,
               suffixIcon: LucideIcons.chevronRight,
               enabled: selectedDate != null,
-              color: selectedDate != null ? AppColors.primary : AppColors.grey300,
+              color: selectedDate != null
+                  ? AppColors.primary
+                  : AppColors.grey300,
               onPressed: () {
                 context.push(AppRoutes.bookAppointmentTime);
               },

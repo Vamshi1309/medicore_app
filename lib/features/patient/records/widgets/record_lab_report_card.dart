@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/widgets/app_card.dart';
 
 class RecordlabReportCard extends StatelessWidget {
@@ -17,31 +18,14 @@ class RecordlabReportCard extends StatelessWidget {
     this.onDownload,
   });
 
-  String get _initials {
-    final cleaned = doctorName.trim();
-
-    if (cleaned.isEmpty) return '?';
-
-    final parts = cleaned.split(RegExp(r'\s+'));
-
-    if (parts.length == 1) {
-      return parts[0][0].toUpperCase();
-    }
-
-    return '${parts[0][0].toUpperCase()}'
-        '${parts[1][0].toUpperCase()}';
-  }
+  String get _initials => getInitials(doctorName);
 
   @override
   Widget build(BuildContext context) {
     const primaryColor = Color(0xFF2F6CF6);
 
     return Padding(
-      padding: const EdgeInsets.only(
-        bottom: 8,
-        left: 12,
-        right: 12
-      ),
+      padding: const EdgeInsets.only(bottom: 8, left: 12, right: 12),
       child: AppCard(
         bgColor: Colors.white,
         borderRadius: BorderRadius.circular(18),
@@ -119,9 +103,7 @@ class RecordlabReportCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: const Color(0xFFF7F8FA),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: const Color(0xFFE5E7EB),
-                ),
+                border: Border.all(color: const Color(0xFFE5E7EB)),
               ),
               child: Text(
                 notes,
@@ -145,9 +127,7 @@ class RecordlabReportCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 child: Container(
                   height: 30,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
                   decoration: BoxDecoration(
                     color: const Color(0xFFEAF3FF),
                     borderRadius: BorderRadius.circular(12),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/router/app_routes.dart';
 import 'package:frontend/core/theme/app_text_styles.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/widgets/app_search_bar.dart';
 import 'package:frontend/core/widgets/empty_state.dart';
 import 'package:frontend/core/widgets/error_state.dart';
@@ -164,7 +165,7 @@ class _PharmacistPrescriptionScreenState
                                     patientName: prescription.patientName,
                                     patientId: prescription.patientId,
                                     doctorName: prescription.doctorName,
-                                    datetime: formatDispenseDate(
+                                    datetime: formatDate(
                                       prescription.createdAt,
                                     ),
                                     medicineCount: prescription.items.length,
@@ -220,7 +221,7 @@ class _PharmacistPrescriptionScreenState
                                     patientName: prescription.patientName,
                                     patientId: prescription.patientId,
                                     doctorName: prescription.doctorName,
-                                    datetime: formatDispenseDate(
+                                    datetime: formatDate(
                                       prescription.createdAt,
                                     ),
                                     medicineCount: prescription.items.length,
@@ -243,37 +244,6 @@ class _PharmacistPrescriptionScreenState
         ),
       ),
     );
-  }
-
-  String getInitials(String name) {
-    final cleanName = name.trim();
-
-    if (cleanName.isEmpty) {
-      return '';
-    }
-
-    final parts = cleanName.split(RegExp(r'\s+'));
-
-    if (parts.length == 1) {
-      return parts.first[0].toUpperCase();
-    }
-
-    return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
-  }
-
-  String formatDispenseDate(DateTime date) {
-    return '${date.day.toString().padLeft(2, '0')}/'
-        '${date.month.toString().padLeft(2, '0')}/'
-        '${date.year}';
-  }
-
-  String formatDispenseTime(DateTime date) {
-    final hour = date.hour;
-    final minute = date.minute;
-    final period = hour >= 12 ? 'PM' : 'AM';
-    final displayHour = hour % 12 == 0 ? 12 : hour % 12;
-
-    return '$displayHour:${minute.toString().padLeft(2, '0')} $period';
   }
 }
 
@@ -505,7 +475,9 @@ class PendingPrescriptionCard extends StatelessWidget {
               child: PrimaryButton.primary(
                 text: 'Dispense',
                 onPressed: () {
-                  context.push(AppRoutes.pharmacistDispensePath(prescriptionId));
+                  context.push(
+                    AppRoutes.pharmacistDispensePath(prescriptionId),
+                  );
                 },
                 color: const Color(0xFF1BA7EF),
                 fontSize: 14,
