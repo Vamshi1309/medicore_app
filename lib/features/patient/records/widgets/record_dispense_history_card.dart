@@ -23,11 +23,7 @@ class RecordDispenseHistoryCard extends StatelessWidget {
     // const secondaryTextColor = Color(0xFF6F7785);
 
     return Padding(
-      padding: const EdgeInsets.only(
-        left: 12,
-        right: 12,
-        bottom: 6,
-      ),
+      padding: const EdgeInsets.only(left: 12, right: 12, bottom: 6),
       child: AppCard(
         bgColor: Colors.white,
         borderRadius: BorderRadius.circular(18),
@@ -117,32 +113,20 @@ class _InfoCard extends StatelessWidget {
   final IconData icon;
   final String text;
 
-  const _InfoCard({
-    required this.icon,
-    required this.text,
-  });
+  const _InfoCard({required this.icon, required this.text});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 8,
-        vertical: 2,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
         color: const Color(0xFFF5F6F8),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: const Color(0xFFE3E5E8),
-        ),
+        border: Border.all(color: const Color(0xFFE3E5E8)),
       ),
       child: Row(
         children: [
-          Icon(
-            icon,
-            size: 15,
-            color: const Color(0xFF6F7785),
-          ),
+          Icon(icon, size: 15, color: const Color(0xFF6F7785)),
 
           const SizedBox(width: 5),
 

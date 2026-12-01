@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/widgets/app_card.dart';
 import 'package:frontend/core/widgets/app_snackbar.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
@@ -21,16 +22,6 @@ class ReceptionistAppCard extends ConsumerStatefulWidget {
 }
 
 class _ReceptionistAppCardState extends ConsumerState<ReceptionistAppCard> {
-  String getInitials(String name) {
-    return name
-        .trim()
-        .split(RegExp(r'\s+'))
-        .where((part) => part.isNotEmpty)
-        .take(2)
-        .map((part) => part[0].toUpperCase())
-        .join();
-  }
-
   Future<void> updateStatus(String value) async {
     UpdateAppointmentStatusRequest status;
     try {
@@ -100,7 +91,7 @@ class _ReceptionistAppCardState extends ConsumerState<ReceptionistAppCard> {
                       ),
                       SizedBox(width: 3),
                       Text(
-                        "10:30 AM",
+                        formatTime(widget.appointment.scheduledAt),
                         style: TextStyle(
                           fontSize: 12,
                           color: Colors.grey.shade600,

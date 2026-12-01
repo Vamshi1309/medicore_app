@@ -16,33 +16,25 @@ class TermsAndPrivacyText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text.rich(
       TextSpan(
-        style: const TextStyle(
-          color: Colors.grey,
-        ),
+        style: const TextStyle(color: Colors.grey),
         children: [
-          const TextSpan(
-            text: "By continuing, you agree to our ",
-          ),
+          const TextSpan(text: "By continuing, you agree to our "),
           TextSpan(
             text: "Terms of Service",
             style: const TextStyle(
               color: AppColors.primary,
               fontWeight: FontWeight.bold,
             ),
-            recognizer: TapGestureRecognizer()
-              ..onTap = onTermsTap,
+            recognizer: TapGestureRecognizer()..onTap = onTermsTap,
           ),
-          const TextSpan(
-            text: " and ",
-          ),
+          const TextSpan(text: " and "),
           TextSpan(
             text: "Privacy Policy",
             style: const TextStyle(
               color: AppColors.primary,
               fontWeight: FontWeight.bold,
             ),
-            recognizer: TapGestureRecognizer()
-              ..onTap = onPrivacyTap,
+            recognizer: TapGestureRecognizer()..onTap = onPrivacyTap,
           ),
         ],
       ),

@@ -37,10 +37,13 @@ class PharmacistProfileNotifier
 
       state = AsyncValue.data(response.data!);
 
-      ref.read(authProvider.notifier).updateUserProfile(
-        name: response.data!.name ?? requestBody.name ?? 'Pharmacist',
-        phoneNumber: response.data!.phoneNumber ?? requestBody.phoneNumber ?? '',
-      );
+      ref
+          .read(authProvider.notifier)
+          .updateUserProfile(
+            name: response.data!.name ?? requestBody.name ?? 'Pharmacist',
+            phoneNumber:
+                response.data!.phoneNumber ?? requestBody.phoneNumber ?? '',
+          );
 
       return response.message;
     } on ApiException {

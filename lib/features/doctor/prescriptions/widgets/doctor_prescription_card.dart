@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/widgets/app_card.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -19,16 +20,6 @@ class DoctorsPrescriptionCard extends StatelessWidget {
     required this.onDownload,
   });
 
-  String _getInitials(String name) {
-    final parts = name.trim().split(RegExp(r'\s+'));
-
-    if (parts.length == 1) {
-      return parts[0][0].toUpperCase();
-    }
-
-    return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
-  }
-
   @override
   Widget build(BuildContext context) {
     return AppCard(
@@ -38,7 +29,7 @@ class DoctorsPrescriptionCard extends StatelessWidget {
             children: [
               CircleAvatar(
                 child: Text(
-                  _getInitials(patientName),
+                  getInitials(patientName),
                   style: const TextStyle(fontSize: 12),
                 ),
               ),
@@ -82,7 +73,7 @@ class DoctorsPrescriptionCard extends StatelessWidget {
                       "Date",
                       style: TextStyle(
                         color: Colors.grey.shade600,
-                        fontSize: 12
+                        fontSize: 12,
                       ),
                     ),
                     Text(
@@ -90,7 +81,7 @@ class DoctorsPrescriptionCard extends StatelessWidget {
                       style: const TextStyle(
                         fontWeight: FontWeight.w700,
                         color: Colors.black,
-                        fontSize: 13
+                        fontSize: 13,
                       ),
                     ),
                   ],
@@ -104,7 +95,7 @@ class DoctorsPrescriptionCard extends StatelessWidget {
                       "Medicines",
                       style: TextStyle(
                         color: Colors.grey.shade600,
-                        fontSize: 12
+                        fontSize: 12,
                       ),
                     ),
                     Text(
@@ -112,7 +103,6 @@ class DoctorsPrescriptionCard extends StatelessWidget {
                       style: const TextStyle(
                         fontWeight: FontWeight.w700,
                         color: Colors.black,
-                      
                       ),
                     ),
                   ],

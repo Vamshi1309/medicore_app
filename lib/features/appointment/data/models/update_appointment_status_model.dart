@@ -3,13 +3,9 @@ import 'package:frontend/features/patient/appointments/widgets/appointment_card.
 class UpdateAppointmentStatusRequest {
   final AppointmentStatus status;
 
-  UpdateAppointmentStatusRequest({
-    required this.status,
-  });
+  UpdateAppointmentStatusRequest({required this.status});
 
   Map<String, dynamic> toJson() {
-    return {
-      'status': status.name.toUpperCase(),
-    };
+    return {'status': status.name.toUpperCase()};
   }
 }

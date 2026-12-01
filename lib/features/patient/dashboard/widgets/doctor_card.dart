@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/theme/app_colors.dart';
 import 'package:frontend/core/widgets/app_card.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -21,7 +22,7 @@ class DoctorCard extends StatelessWidget {
     this.onTap,
   });
 
-  String get initial => name[0].toUpperCase();
+  String get initial => getInitials(name, maxLetters: 1);
 
   @override
   Widget build(BuildContext context) {

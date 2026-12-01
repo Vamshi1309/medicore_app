@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/network/api_exception.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/widgets/app_snackbar.dart';
 import 'package:frontend/core/widgets/empty_state.dart';
 import 'package:frontend/features/patient/appointments/widgets/appointment_card.dart';
@@ -405,27 +406,4 @@ class _AppointmentScreenState extends ConsumerState<AppointmentScreen> {
       },
     );
   }
-}
-
-// -----------------------------------------------------------------------------
-// FORMATTERS
-// -----------------------------------------------------------------------------
-
-String formatDate(DateTime dateTime) {
-  return '${dateTime.day.toString().padLeft(2, '0')}/'
-      '${dateTime.month.toString().padLeft(2, '0')}/'
-      '${dateTime.year}';
-}
-
-String formatTime(DateTime dateTime) {
-  final hour = dateTime.hour == 0
-      ? 12
-      : dateTime.hour > 12
-      ? dateTime.hour - 12
-      : dateTime.hour;
-
-  final minute = dateTime.minute.toString().padLeft(2, '0');
-  final period = dateTime.hour >= 12 ? 'PM' : 'AM';
-
-  return '$hour:$minute $period';
 }

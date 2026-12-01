@@ -24,7 +24,7 @@ class DashboardOutlinedCard extends ConsumerWidget {
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: Colors.grey, width: 1),
       ),
-      padding: EdgeInsets.symmetric(horizontal:12,vertical: 8),
+      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         crossAxisAlignment: CrossAxisAlignment.start,

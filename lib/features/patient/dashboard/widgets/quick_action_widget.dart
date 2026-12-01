@@ -26,11 +26,7 @@ class QuickActionWidget extends ConsumerWidget {
             color: colorbg,
             borderRadius: BorderRadius.all(Radius.circular(13)),
           ),
-          child: Icon(
-            icon,
-            size: 30,
-            color: color,
-          ),
+          child: Icon(icon, size: 30, color: color),
         ),
         SizedBox(height: 8),
         Text(

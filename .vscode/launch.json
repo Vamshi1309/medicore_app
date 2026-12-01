@@ -2,6 +2,17 @@
   "version": "0.2.0",
   "configurations": [
     {
+      // For phones that mask URLs in logcat (e.g. vivo): builds, installs and starts the app
+      // with the VM service on a fixed port, then attaches. Hot reload works as usual.
+      // Use this one for the vivo phone; the plain "Flutter (Debug)" config hangs on it.
+      "name": "Flutter (Android, fixed VM port)",
+      "request": "attach",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "vmServiceUri": "http://127.0.0.1:8181/",
+      "preLaunchTask": "start-on-android-device"
+    },
+    {
       "name": "Flutter (Debug)",
       "request": "launch",
       "type": "dart",

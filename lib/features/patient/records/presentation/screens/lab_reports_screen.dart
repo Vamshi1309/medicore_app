@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/network/api_exception.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/widgets/app_snackbar.dart';
 import 'package:frontend/core/widgets/empty_state.dart';
 import 'package:frontend/features/labReports/providers/lab_reports_provider.dart';
@@ -108,12 +109,6 @@ class _LabReportsScreenState extends ConsumerState<LabReportsScreen> {
         },
       ),
     );
-  }
-
-  String formatDate(DateTime dateTime) {
-    return '${dateTime.day.toString().padLeft(2, '0')}/'
-        '${dateTime.month.toString().padLeft(2, '0')}/'
-        '${dateTime.year}';
   }
 
   Future<void> _openLabReport(String reportId) async {

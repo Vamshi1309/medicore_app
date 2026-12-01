@@ -21,9 +21,7 @@ class ReceptionistShell extends StatelessWidget {
           );
         },
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(LucideIcons.home), 
-            label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(LucideIcons.home), label: 'Home'),
           BottomNavigationBarItem(
             icon: Icon(LucideIcons.calendar),
             label: 'Appointments',

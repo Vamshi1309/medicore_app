@@ -40,7 +40,9 @@ class AdminRepo {
 
   Future<ApiResponse<List<PatientSummaryResponse>>> getAllPatients() async {
     try {
-      final response = await apiClient.get(ApiConstants.receptionistGetAllPatients);
+      final response = await apiClient.get(
+        ApiConstants.receptionistGetAllPatients,
+      );
 
       return ApiResponse.fromJson(
         response.data,

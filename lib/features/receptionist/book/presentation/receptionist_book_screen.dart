@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/widgets/app_card.dart';
 import 'package:frontend/core/widgets/app_search_bar.dart';
 import 'package:frontend/core/widgets/app_snackbar.dart';
@@ -471,7 +472,7 @@ class _ReceptionistBookScreenState
                 color: Colors.blue,
               ),
               child: Text(
-                patient.name.isNotEmpty ? patient.name[0].toUpperCase() : '?',
+                getInitials(patient.name, maxLetters: 1),
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 20,
@@ -524,7 +525,7 @@ class _ReceptionistBookScreenState
                 color: Colors.blue,
               ),
               child: Text(
-                doctor.name.isNotEmpty ? doctor.name[0].toUpperCase() : '?',
+                getInitials(doctor.name, maxLetters: 1),
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 20,
@@ -557,18 +558,6 @@ class _ReceptionistBookScreenState
         ),
       ),
     );
-  }
-
-  String getInitials(String name) {
-    if (name.trim().isEmpty) return '';
-
-    final parts = name.trim().split(RegExp(r'\s+'));
-
-    if (parts.length == 1) {
-      return parts[0][0].toUpperCase();
-    }
-
-    return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
   }
 
   Future<bool> _submitConfirm() async {

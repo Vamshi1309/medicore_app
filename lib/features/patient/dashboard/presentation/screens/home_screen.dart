@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/network/api_exception.dart';
 import 'package:frontend/core/providers/go_router_provider.dart';
@@ -289,9 +290,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 radius: 20,
                                 backgroundColor: Colors.blue.shade50,
                                 child: Text(
-                                  appointment.doctorName
-                                      .replaceFirst('Dr. ', '')
-                                      .substring(0, 1),
+                                  getInitials(
+                                    appointment.doctorName.replaceFirst(
+                                      'Dr. ',
+                                      '',
+                                    ),
+                                    maxLetters: 1,
+                                  ),
                                   style: TextStyle(
                                     color: Colors.blue.shade700,
                                     fontWeight: FontWeight.w600,

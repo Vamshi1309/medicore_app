@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/providers/go_router_provider.dart';
 import 'package:frontend/core/router/app_routes.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
 import 'package:frontend/features/auth/presentation/providers/auth_provider.dart';
 import 'package:frontend/features/pharmacist/data/providers/pharmacist_profile_provider.dart';
@@ -15,13 +16,7 @@ class PharmacistProfileScreen extends ConsumerWidget {
     final pharmacistProfile = ref.watch(pharmacistProfileProvider);
     final profileData = pharmacistProfile.asData?.value;
 
-    final initials = (user?.name ?? 'Pharmacist')
-        .trim()
-        .split(RegExp(r'\s+'))
-        .where((part) => part.isNotEmpty)
-        .take(2)
-        .map((part) => part[0].toUpperCase())
-        .join();
+    final initials = getInitials(user?.name, fallback: 'P');
 
     final blueDark = const Color(0xFF0B5ED7);
     final blueMid = const Color(0xFF2A6DEB);
@@ -193,7 +188,8 @@ class PharmacistProfileScreen extends ConsumerWidget {
                                         ),
                                         const SizedBox(height: 4),
                                         Text(
-                                          profileData?.licenseNumber ?? 'Not available',
+                                          profileData?.licenseNumber ??
+                                              'Not available',
                                           style: const TextStyle(
                                             fontSize: 17,
                                             color: Color(0xFF1E2B3A),
@@ -238,15 +234,13 @@ class PharmacistProfileScreen extends ConsumerWidget {
                               label: 'Work email',
                               value: profileData?.email ?? 'Not available',
                             ),
-                            const Divider(
-                              height: 1,
-                              color: Color(0xFFE2E8F0),
-                            ),
+                            const Divider(height: 1, color: Color(0xFFE2E8F0)),
                             _InfoRow(
                               icon: Icons.phone_outlined,
                               iconColor: const Color(0xFF2A6DEB),
                               label: 'Phone number',
-                              value: profileData?.phoneNumber ?? 'Not available',
+                              value:
+                                  profileData?.phoneNumber ?? 'Not available',
                             ),
                           ],
                         ),
@@ -258,9 +252,9 @@ class PharmacistProfileScreen extends ConsumerWidget {
                       child: PrimaryButton.primary(
                         text: 'Edit Profile',
                         onPressed: () {
-                          ref.read(goRouterProvider).push(
-                            AppRoutes.pharmacistEditProfile,
-                          );
+                          ref
+                              .read(goRouterProvider)
+                              .push(AppRoutes.pharmacistEditProfile);
                         },
                         prefixIcon: Icons.edit_rounded,
                       ),

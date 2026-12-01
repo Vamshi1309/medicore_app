@@ -1,4 +1,4 @@
-package com.example.frontend
+package com.medicore.app
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -17,10 +17,10 @@ class PatientSummaryResponse {
 
   factory PatientSummaryResponse.fromJson(Map<String, dynamic> json) {
     return PatientSummaryResponse(
-      userId: json['userId'] as String? ??
+      userId:
+          json['userId'] as String? ??
           (throw FormatException('userId is null')),
-      name: json['name'] as String? ??
-          (throw FormatException('name is null')),
+      name: json['name'] as String? ?? (throw FormatException('name is null')),
       phoneNumber: json['phoneNumber']?.toString(),
       email: json['email'] as String?,
       isActive: json['isActive'] as bool?,

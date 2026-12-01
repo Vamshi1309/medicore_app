@@ -67,12 +67,16 @@ class ReceptionistProfileRepo {
 
   Future<ApiResponse<List<PatientSummaryResponse>>> getAllPatients() async {
     try {
-      final response = await apiClient.get(ApiConstants.receptionistGetAllPatients);
+      final response = await apiClient.get(
+        ApiConstants.receptionistGetAllPatients,
+      );
 
       return ApiResponse.fromJson(
         response.data,
         (data) => (data as List)
-            .map((e) => PatientSummaryResponse.fromJson(e as Map<String, dynamic>))
+            .map(
+              (e) => PatientSummaryResponse.fromJson(e as Map<String, dynamic>),
+            )
             .toList(),
       );
     } on DioException catch (e) {

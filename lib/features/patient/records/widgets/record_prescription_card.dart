@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/widgets/app_card.dart';
 
 class RecordPrescriptionCard extends StatelessWidget {
@@ -17,31 +18,14 @@ class RecordPrescriptionCard extends StatelessWidget {
     this.onDownload,
   });
 
-  String get _initials {
-    final cleaned = doctorName.trim();
-
-    if (cleaned.isEmpty) return '?';
-
-    final trimmed = cleaned.split(RegExp(r'\s+'));
-
-    if (trimmed.length == 1) {
-      return cleaned[0].toUpperCase();
-    }
-
-    return '${trimmed[0][0].toUpperCase()}'
-        '${trimmed[1][0].toUpperCase()}';
-  }
+  String get _initials => getInitials(doctorName);
 
   @override
   Widget build(BuildContext context) {
     const primaryColor = Color(0xFF2F6CF6);
 
     return Padding(
-      padding: const EdgeInsets.only(
-        bottom: 8,
-        left: 12,
-        right: 12
-      ),
+      padding: const EdgeInsets.only(bottom: 8, left: 12, right: 12),
       child: AppCard(
         bgColor: Colors.white,
         borderRadius: BorderRadius.circular(18),

@@ -214,7 +214,10 @@ class _Field extends StatelessWidget {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: Color(0xFF2A6DEB), width: 1.5),
+              borderSide: const BorderSide(
+                color: Color(0xFF2A6DEB),
+                width: 1.5,
+              ),
             ),
           ),
         ),
