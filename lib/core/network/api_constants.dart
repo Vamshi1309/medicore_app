@@ -92,4 +92,9 @@ class ApiConstants {
 
   //radiologist endpoints
   static const String radiologistProfile = "/radiologist/profile";
+
+  //push notification device registration endpoints
+  static const String devices = "/devices";
+  static String device(String installationId) =>
+      "/devices/${Uri.encodeComponent(installationId)}";
 }
