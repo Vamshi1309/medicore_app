@@ -8,7 +8,7 @@ class DashboardCard extends ConsumerWidget {
   final Color color;
   final String buttonText;
   final Color textFontColor;
-  final Color textBgColor; 
+  final Color textBgColor;
   final VoidCallback? onPressed;
 
   const DashboardCard({
@@ -26,18 +26,14 @@ class DashboardCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return AppCard(
       bgColor: color,
-      borderRadius: const BorderRadius.all(
-        Radius.circular(24),
-      ),
+      borderRadius: const BorderRadius.all(Radius.circular(24)),
       padding: const EdgeInsets.all(20),
       child: Row(
         children: [
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ...children,
-              ],
+              children: [...children],
             ),
           ),
 
@@ -47,10 +43,7 @@ class DashboardCard extends ConsumerWidget {
             onPressed: onPressed,
             style: FilledButton.styleFrom(
               backgroundColor: textBgColor,
-              padding: const EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 6,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),

@@ -27,10 +27,7 @@ class AppHeader extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF0C4BC4),
-            Color(0xFF1A6BFF),
-          ],
+          colors: [Color(0xFF0C4BC4), Color(0xFF1A6BFF)],
         ),
       ),
       child: Padding(
@@ -48,18 +45,19 @@ class AppHeader extends StatelessWidget {
                       if (greeting != null) ...[
                         Text(
                           greeting!,
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: Colors.white,
-                          ),
+                          style: Theme.of(
+                            context,
+                          ).textTheme.bodySmall?.copyWith(color: Colors.white),
                         ),
                       ],
 
                       Text(
                         title,
-                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
                       ),
                     ],
                   ),
@@ -98,8 +96,7 @@ class AppHeader extends StatelessWidget {
                     for (int i = 0; i < statCards.length; i++) ...[
                       statCards[i],
 
-                      if (i != statCards.length - 1)
-                        const SizedBox(width: 10),
+                      if (i != statCards.length - 1) const SizedBox(width: 10),
                     ],
                   ],
                 ),
@@ -116,21 +113,14 @@ class StatCard extends StatelessWidget {
   final Widget count;
   final String heading;
 
-  const StatCard({
-    super.key,
-    required this.count,
-    required this.heading,
-  });
+  const StatCard({super.key, required this.count, required this.heading});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 72,
       height: 52,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 8,
-        vertical: 4,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: Colors.white.withAlpha(60),
         borderRadius: BorderRadius.circular(10),
@@ -146,9 +136,9 @@ class StatCard extends StatelessWidget {
             heading,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: Colors.white,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.labelSmall?.copyWith(color: Colors.white),
           ),
         ],
       ),

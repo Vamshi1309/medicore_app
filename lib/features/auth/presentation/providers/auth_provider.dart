@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/network/api_exception.dart';
 import 'package:frontend/core/network/dio_client.dart';
+import 'package:frontend/core/services/notifications/notification_providers.dart';
 import 'package:frontend/core/storage/token_manager.dart';
 import 'package:frontend/features/auth/data/models/request/patient_login_request.dart';
 import 'package:frontend/features/auth/data/models/request/send_otp_request.dart';
@@ -90,6 +91,8 @@ class AuthNotifier extends Notifier<AuthState> {
   }
 
   Future<void> logout() async {
+    // Before clearing tokens: unregistering the device will need auth.
+    await ref.read(notificationServiceProvider).deactivate();
     try {
       await repository.logout();
     } catch (_) {}

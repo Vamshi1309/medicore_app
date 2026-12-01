@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/network/api_exception.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
 import 'package:frontend/core/widgets/status_badge.dart';
-import 'package:frontend/features/pharmacist/dashboard/presentation/pharmacist_dashboard.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/features/pharmacy/data/models/dispense_item_request.dart';
 import 'package:frontend/features/pharmacy/data/models/dispense_medicine_request.dart';
 import 'package:frontend/features/pharmacy/providers/dispense_medicine_provider.dart';

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/theme/app_colors.dart';
 import 'package:frontend/core/widgets/status_badge.dart';
@@ -8,10 +9,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 class CustomAppBar extends ConsumerWidget implements PreferredSizeWidget {
   final String userRole;
 
-  const CustomAppBar({
-    super.key,
-    required this.userRole,
-  });
+  const CustomAppBar({super.key, required this.userRole});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -30,13 +28,8 @@ class CustomAppBar extends ConsumerWidget implements PreferredSizeWidget {
             backgroundColor: Colors.blue.shade700,
             radius: 23,
             child: Text(
-              name != null && name.isNotEmpty
-                  ? name.substring(0, 1).toUpperCase()
-                  : "N",
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
+              getInitials(name, maxLetters: 1, fallback: "N"),
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
           ),
 
@@ -86,11 +79,7 @@ class CustomAppBar extends ConsumerWidget implements PreferredSizeWidget {
               onPressed: () {
                 // Open notifications
               },
-              icon: Icon(
-                LucideIcons.bell500Dir,
-                size: 25,
-                color: Colors.black,
-              ),
+              icon: Icon(LucideIcons.bell500Dir, size: 25, color: Colors.black),
             ),
           ),
         ),

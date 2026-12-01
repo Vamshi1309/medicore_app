@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/constants/app_sizes.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -26,8 +27,7 @@ class ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final letter =
-        avatarLetter ?? (name.isNotEmpty ? name[0].toUpperCase() : '?');
+    final letter = avatarLetter ?? getInitials(name, maxLetters: 1);
 
     return Container(
       width: double.infinity,

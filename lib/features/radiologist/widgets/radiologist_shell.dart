@@ -5,10 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 class RadiologistShell extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
 
-  const RadiologistShell({
-    super.key,
-    required this.navigationShell,
-  });
+  const RadiologistShell({super.key, required this.navigationShell});
 
   @override
   Widget build(BuildContext context) {
@@ -27,10 +24,7 @@ class RadiologistShell extends StatelessWidget {
                 color: Color(0xFF2B6EF7),
               );
             }
-            return const TextStyle(
-              fontSize: 11,
-              color: Color(0xFF8A8F9D),
-            );
+            return const TextStyle(fontSize: 11, color: Color(0xFF8A8F9D));
           }),
           iconTheme: WidgetStateProperty.resolveWith<IconThemeData>((states) {
             if (states.contains(WidgetState.selected)) {
@@ -49,9 +43,18 @@ class RadiologistShell extends StatelessWidget {
           },
           destinations: const [
             NavigationDestination(icon: Icon(LucideIcons.home), label: 'Home'),
-            NavigationDestination(icon: Icon(LucideIcons.upload), label: 'Upload'),
-            NavigationDestination(icon: Icon(LucideIcons.fileText), label: 'My Reports'),
-            NavigationDestination(icon: Icon(LucideIcons.userRound), label: 'Profile'),
+            NavigationDestination(
+              icon: Icon(LucideIcons.upload),
+              label: 'Upload',
+            ),
+            NavigationDestination(
+              icon: Icon(LucideIcons.fileText),
+              label: 'My Reports',
+            ),
+            NavigationDestination(
+              icon: Icon(LucideIcons.userRound),
+              label: 'Profile',
+            ),
           ],
         ),
       ),

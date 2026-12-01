@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/network/api_exception.dart';
 import 'package:frontend/core/router/app_routes.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/widgets/app_snackbar.dart';
 import 'package:frontend/core/widgets/empty_state.dart';
 import 'package:frontend/core/widgets/error_state.dart';
@@ -208,7 +209,7 @@ class _DoctorAppointmentScreenState
                             return DoctorAppointmentCard(
                               patientName: appointment.patientName,
 
-                              initials: _getInitials(appointment.patientName),
+                              initials: getInitials(appointment.patientName),
 
                               appointmentType: appointment.notes.isNotEmpty
                                   ? appointment.notes
@@ -216,9 +217,9 @@ class _DoctorAppointmentScreenState
 
                               age: 0,
 
-                              date: _formatDate(appointment.scheduledAt),
+                              date: formatDate(appointment.scheduledAt),
 
-                              time: _formatTime(appointment.scheduledAt),
+                              time: formatTime(appointment.scheduledAt),
 
                               status: appointment.status,
 
@@ -264,7 +265,7 @@ class _DoctorAppointmentScreenState
                                   extra: {
                                     'appointmentId': appointment.appointmentId,
                                     'name': appointment.patientName,
-                                    'initials': _getInitials(
+                                    'initials': getInitials(
                                       appointment.patientName,
                                     ),
                                   },
@@ -279,36 +280,5 @@ class _DoctorAppointmentScreenState
         ),
       ),
     );
-  }
-
-  String _getInitials(String name) {
-    final parts = name.trim().split(RegExp(r'\s+'));
-
-    if (parts.isEmpty || parts.first.isEmpty) {
-      return '';
-    }
-
-    if (parts.length == 1) {
-      return parts.first[0].toUpperCase();
-    }
-
-    return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
-  }
-
-  String _formatDate(DateTime date) {
-    return '${date.day.toString().padLeft(2, '0')}/'
-        '${date.month.toString().padLeft(2, '0')}/'
-        '${date.year}';
-  }
-
-  String _formatTime(DateTime date) {
-    final hour = date.hour;
-    final minute = date.minute;
-
-    final period = hour >= 12 ? 'PM' : 'AM';
-
-    final displayHour = hour % 12 == 0 ? 12 : hour % 12;
-
-    return '$displayHour:${minute.toString().padLeft(2, '0')} $period';
   }
 }

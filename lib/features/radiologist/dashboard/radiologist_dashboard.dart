@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/network/api_exception.dart';
 import 'package:frontend/core/router/app_routes.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
@@ -189,14 +190,13 @@ class RadiologistDashboard extends ConsumerWidget {
                             for (var i = 0; i < visible.length; i++) ...[
                               if (i > 0) const SizedBox(height: 12),
                               _ReportRow(
-                                initials: radiologistInitials(
-                                  visible[i].patientName,
-                                ),
-                                initialsColor: radiologistAvatarColors[
-                                    i % radiologistAvatarColors.length],
+                                initials: getInitials(visible[i].patientName),
+                                initialsColor:
+                                    radiologistAvatarColors[i %
+                                        radiologistAvatarColors.length],
                                 name: visible[i].patientName,
                                 date:
-                                    '${radiologistReportTypeLabel(visible[i].reportType)} - ${formatRadiologistDate(visible[i].createdAt)}',
+                                    '${radiologistReportTypeLabel(visible[i].reportType)} - ${formatShortDate(visible[i].createdAt)}',
                                 onTap: () =>
                                     context.go(AppRoutes.radiologistReports),
                               ),
@@ -238,10 +238,7 @@ class _SummaryCard extends StatelessWidget {
   final String value;
   final String label;
 
-  const _SummaryCard({
-    required this.value,
-    required this.label,
-  });
+  const _SummaryCard({required this.value, required this.label});
 
   @override
   Widget build(BuildContext context) {
@@ -382,10 +379,7 @@ class _ReportRow extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(
-                LucideIcons.chevronRight,
-                color: Color(0xFF8A8F9D),
-              ),
+              const Icon(LucideIcons.chevronRight, color: Color(0xFF8A8F9D)),
             ],
           ),
         ),

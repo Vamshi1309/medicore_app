@@ -43,7 +43,9 @@ class RadiologistProfileNotifier
       state = AsyncData(response.data!);
 
       final saved = response.data!;
-      ref.read(authProvider.notifier).updateUserProfile(
+      ref
+          .read(authProvider.notifier)
+          .updateUserProfile(
             name: saved.name ?? request.name ?? '',
             phoneNumber: saved.phoneNumber ?? request.phoneNumber ?? '',
           );

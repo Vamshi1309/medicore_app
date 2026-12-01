@@ -58,9 +58,7 @@ extension MedicineFrequencyExtension on MedicineFrequency {
         return MedicineFrequency.morningAfternoonNight;
 
       default:
-        throw ArgumentError(
-          'Unknown medicine frequency: $value',
-        );
+        throw ArgumentError('Unknown medicine frequency: $value');
     }
   }
 }

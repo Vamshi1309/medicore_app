@@ -26,7 +26,7 @@ class ReceptionistAppointmentsScreen extends ConsumerWidget {
 
               const TabBar(
                 dividerColor: Colors.transparent,
-                
+
                 tabs: [
                   Tab(text: 'Pending'),
                   Tab(text: 'Confirmed'),

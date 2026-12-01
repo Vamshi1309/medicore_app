@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/router/app_routes.dart';
 import 'package:frontend/core/widgets/app_card.dart';
@@ -7,7 +8,6 @@ import 'package:frontend/core/widgets/primary_button.dart';
 import 'package:frontend/features/patient/dashboard/presentation/providers/appointment_booking_provider.dart';
 import 'package:frontend/features/patient/dashboard/presentation/providers/get_all_doctors_provider.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class NotesStep extends ConsumerStatefulWidget {
@@ -76,9 +76,7 @@ class _NotesStepState extends ConsumerState<NotesStep> {
                 ),
                 _buildSummaryRow(
                   label: "Date",
-                  value: DateFormat(
-                    'MMMM d, yyyy',
-                  ).format(bookingState.selectedDate!),
+                  value: formatLongDate(bookingState.selectedDate!),
                 ),
                 _buildSummaryRow(
                   label: "Time",

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/widgets/status_badge.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -110,8 +111,7 @@ class AppointmentCard extends StatelessWidget {
     this.onCancelTap,
   });
 
-  String get _initial =>
-      name.trim().isNotEmpty ? name.trim()[0].toUpperCase() : '?';
+  String get _initial => getInitials(name, maxLetters: 1);
 
   @override
   Widget build(BuildContext context) {

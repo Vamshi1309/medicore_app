@@ -32,7 +32,9 @@ class _PharmacistInventoryScreenState
 
     if (filter == 'Expired') {
       final now = DateTime.now();
-      return medicines.where((medicine) => medicine.expiryDate.isBefore(now)).toList();
+      return medicines
+          .where((medicine) => medicine.expiryDate.isBefore(now))
+          .toList();
     }
 
     return medicines;
@@ -70,7 +72,8 @@ class _PharmacistInventoryScreenState
     };
 
     final activeRetry = switch (_selectedFilter) {
-      'Low Stock' => () => ref.read(lowStockMedicinesProvider.notifier).refresh(),
+      'Low Stock' =>
+        () => ref.read(lowStockMedicinesProvider.notifier).refresh(),
       'Expired' => () => ref.read(expiredMedicinesProvider.notifier).refresh(),
       _ => () => ref.read(inventoryNotifierProvider.notifier).getAllMedicines(),
     };
@@ -116,9 +119,8 @@ class _PharmacistInventoryScreenState
                       SizedBox(
                         width: double.infinity,
                         child: FilledButton.icon(
-                          onPressed: () => context.push(
-                            AppRoutes.pharmacistAddMedicine,
-                          ),
+                          onPressed: () =>
+                              context.push(AppRoutes.pharmacistAddMedicine),
                           style: FilledButton.styleFrom(
                             backgroundColor: const Color(0xFFEFEFFA),
                             foregroundColor: const Color(0xFF2852D8),
@@ -249,15 +251,16 @@ class _PharmacistInventoryScreenState
                                 itemBuilder: (context, index) {
                                   final medicine = currentMedicines[index];
                                   final isLowStock = medicine.quantity <= 10;
-                                  final isExpired = medicine.expiryDate.isBefore(
-                                    DateTime.now(),
-                                  );
-                                  final statusLabel =
-                                      isExpired ? 'Expired' : (isLowStock ? 'Low Stock' : 'In Stock');
+                                  final isExpired = medicine.expiryDate
+                                      .isBefore(DateTime.now());
+                                  final statusLabel = isExpired
+                                      ? 'Expired'
+                                      : (isLowStock ? 'Low Stock' : 'In Stock');
                                   final statusColor = isExpired || isLowStock
                                       ? const Color(0xFFFDE8E8)
                                       : const Color(0xFFD8F5EA);
-                                  final statusTextColor = isExpired || isLowStock
+                                  final statusTextColor =
+                                      isExpired || isLowStock
                                       ? const Color(0xFFB42318)
                                       : const Color(0xFF067647);
 
@@ -303,7 +306,8 @@ class _PharmacistInventoryScreenState
                                                 style: AppTextStyles.titleLarge
                                                     .copyWith(
                                                       fontSize: 15,
-                                                      fontWeight: FontWeight.w700,
+                                                      fontWeight:
+                                                          FontWeight.w700,
                                                       color: const Color(
                                                         0xFF1D2432,
                                                       ),
@@ -314,7 +318,8 @@ class _PharmacistInventoryScreenState
                                                 children: [
                                                   Text(
                                                     medicine.unit,
-                                                    style: AppTextStyles.bodyMedium
+                                                    style: AppTextStyles
+                                                        .bodyMedium
                                                         .copyWith(
                                                           color: const Color(
                                                             0xFF69778C,
@@ -326,8 +331,7 @@ class _PharmacistInventoryScreenState
                                                   const SizedBox(width: 10),
                                                   Container(
                                                     padding:
-                                                        const EdgeInsets
-                                                            .symmetric(
+                                                        const EdgeInsets.symmetric(
                                                           horizontal: 8,
                                                           vertical: 3,
                                                         ),
@@ -340,9 +344,11 @@ class _PharmacistInventoryScreenState
                                                     ),
                                                     child: Text(
                                                       statusLabel,
-                                                      style: AppTextStyles.bodySmall
+                                                      style: AppTextStyles
+                                                          .bodySmall
                                                           .copyWith(
-                                                            color: statusTextColor,
+                                                            color:
+                                                                statusTextColor,
                                                             fontWeight:
                                                                 FontWeight.w700,
                                                             fontSize: 11,
@@ -356,7 +362,8 @@ class _PharmacistInventoryScreenState
                                                 children: [
                                                   Text(
                                                     'Expires ${medicine.expiryDate.day}/${medicine.expiryDate.month}/${medicine.expiryDate.year}',
-                                                    style: AppTextStyles.bodySmall
+                                                    style: AppTextStyles
+                                                        .bodySmall
                                                         .copyWith(
                                                           color: const Color(
                                                             0xFF77839A,
@@ -366,7 +373,8 @@ class _PharmacistInventoryScreenState
                                                   const SizedBox(width: 10),
                                                   Text(
                                                     '${medicine.quantity} units',
-                                                    style: AppTextStyles.bodySmall
+                                                    style: AppTextStyles
+                                                        .bodySmall
                                                         .copyWith(
                                                           color: const Color(
                                                             0xFF536177,
@@ -387,7 +395,8 @@ class _PharmacistInventoryScreenState
                                           children: [
                                             Text(
                                               '₹${medicine.price.toStringAsFixed(0)}',
-                                              style: AppTextStyles.headlineMedium
+                                              style: AppTextStyles
+                                                  .headlineMedium
                                                   .copyWith(
                                                     fontSize: 20,
                                                     fontWeight: FontWeight.w700,

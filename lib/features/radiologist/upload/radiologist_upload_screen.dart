@@ -3,6 +3,7 @@ import 'dart:ui' show PathMetric;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/constants/app_sizes.dart';
 import 'package:frontend/core/network/api_exception.dart';
 import 'package:frontend/core/theme/app_colors.dart';
@@ -102,7 +103,9 @@ class _RadiologistUploadScreenState
 
     setState(() => _isUploading = true);
     try {
-      await ref.read(createLabReportProvider.notifier).createLabReport(
+      await ref
+          .read(createLabReportProvider.notifier)
+          .createLabReport(
             CreateLabReportRequest(
               appointmentId: appointment.appointmentId,
               reportType: type,
@@ -170,9 +173,7 @@ class _RadiologistUploadScreenState
                     const _SectionTitle('Select appointment'),
                     _buildSearchField(),
                     const SizedBox(height: 8),
-                    _buildAppointmentList(
-                      ref.watch(allAppointmentsProvider),
-                    ),
+                    _buildAppointmentList(ref.watch(allAppointmentsProvider)),
                     const SizedBox(height: 18),
                     const _SectionTitle('Report type'),
                     _buildTypeChips(),
@@ -247,7 +248,11 @@ class _RadiologistUploadScreenState
         suffix: _query.isEmpty
             ? null
             : IconButton(
-                icon: const Icon(Icons.close_rounded, color: _textGrey, size: 20),
+                icon: const Icon(
+                  Icons.close_rounded,
+                  color: _textGrey,
+                  size: 20,
+                ),
                 onPressed: () {
                   _searchController.clear();
                   setState(() => _query = '');
@@ -304,7 +309,11 @@ class _RadiologistUploadScreenState
         ),
         child: Column(
           children: [
-            const Icon(Icons.person_search_outlined, size: 28, color: _textGrey),
+            const Icon(
+              Icons.person_search_outlined,
+              size: 28,
+              color: _textGrey,
+            ),
             const SizedBox(height: 6),
             Text(
               _query.trim().isEmpty
@@ -334,10 +343,10 @@ class _RadiologistUploadScreenState
             height: cardHeight,
             child: _AppointmentCard(
               appointment: a,
-              avatarColor: radiologistAvatarColors[
-                  index % radiologistAvatarColors.length],
-              selected:
-                  _selectedAppointment?.appointmentId == a.appointmentId,
+              avatarColor:
+                  radiologistAvatarColors[index %
+                      radiologistAvatarColors.length],
+              selected: _selectedAppointment?.appointmentId == a.appointmentId,
               onTap: () => setState(() => _selectedAppointment = a),
             ),
           );
@@ -603,7 +612,7 @@ class _AppointmentCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(13),
             ),
             child: Text(
-              radiologistInitials(appointment.patientName),
+              getInitials(appointment.patientName),
               style: const TextStyle(
                 color: AppColors.primary,
                 fontSize: 15,
@@ -628,7 +637,7 @@ class _AppointmentCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${formatRadiologistDate(appointment.scheduledAt)}, ${formatRadiologistTime(appointment.scheduledAt)}',
+                  '${formatShortDate(appointment.scheduledAt)}, ${formatTime(appointment.scheduledAt)}',
                   style: const TextStyle(
                     color: Color(0xFF6B7280),
                     fontSize: 12,

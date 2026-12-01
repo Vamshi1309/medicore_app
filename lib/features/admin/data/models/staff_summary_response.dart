@@ -21,15 +21,14 @@ class StaffSummaryResponse {
 
   factory StaffSummaryResponse.fromJson(Map<String, dynamic> json) {
     return StaffSummaryResponse(
-      userId: json['userId'] as String? ??
+      userId:
+          json['userId'] as String? ??
           (throw FormatException('userId is null')),
-      name: json['name'] as String? ??
-          (throw FormatException('name is null')),
+      name: json['name'] as String? ?? (throw FormatException('name is null')),
       staffId: json['staffId'] as String?,
       email: json['email'] as String?,
       phoneNumber: json['phoneNumber']?.toString(),
-      role: json['role'] as String? ??
-          (throw FormatException('role is null')),
+      role: json['role'] as String? ?? (throw FormatException('role is null')),
       isActive: json['isActive'] as bool?,
       createdAt: json['createdAt'] == null
           ? null

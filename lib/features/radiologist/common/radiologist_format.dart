@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/features/labReports/data/enums/report_types_enum.dart';
-import 'package:intl/intl.dart';
 
 const radiologistAvatarColors = [
   Color(0xFFE8DDF3),
@@ -10,18 +9,6 @@ const radiologistAvatarColors = [
   Color(0xFFFBE0DD),
 ];
 
-String radiologistInitials(String name) {
-  final parts = name
-      .trim()
-      .split(RegExp(r'\s+'))
-      .where((part) => part.isNotEmpty)
-      .toList();
-  if (parts.isEmpty) return '?';
-  final first = parts.first[0];
-  final last = parts.length > 1 ? parts.last[0] : '';
-  return (first + last).toUpperCase();
-}
-
 String radiologistRoleLabel(String? roleName) {
   if (roleName == null || roleName.isEmpty) return 'Radiologist';
   return roleName[0].toUpperCase() + roleName.substring(1);
@@ -29,14 +16,6 @@ String radiologistRoleLabel(String? roleName) {
 
 String radiologistReportTypeLabel(String apiValue) {
   return ReportType.fromApi(apiValue)?.label ?? apiValue;
-}
-
-String formatRadiologistDate(DateTime date) {
-  return DateFormat('MMM d, y').format(date.toLocal());
-}
-
-String formatRadiologistTime(DateTime date) {
-  return DateFormat('h:mm a').format(date.toLocal());
 }
 
 String radiologistFileName(String reportUrl) {

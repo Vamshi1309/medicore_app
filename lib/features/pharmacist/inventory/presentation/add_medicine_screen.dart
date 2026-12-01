@@ -85,15 +85,17 @@ class _AddMedicineScreenState extends ConsumerState<AddMedicineScreen> {
     final price = double.tryParse(priceText);
 
     try {
-      await ref.read(addMedicineProvider.notifier).addMedicine(
-        AddMedicineRequest(
-          medicineName: name,
-          quantity: quantity,
-          unit: unit,
-          expiryDate: _expiryDate!.toIso8601String(),
-          price: price,
-        ),
-      );
+      await ref
+          .read(addMedicineProvider.notifier)
+          .addMedicine(
+            AddMedicineRequest(
+              medicineName: name,
+              quantity: quantity,
+              unit: unit,
+              expiryDate: _expiryDate!.toIso8601String(),
+              price: price,
+            ),
+          );
 
       if (!mounted) return;
 
@@ -119,10 +121,7 @@ class _AddMedicineScreenState extends ConsumerState<AddMedicineScreen> {
     final addState = ref.watch(addMedicineProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Add medicine'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Add medicine'), centerTitle: true),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
@@ -133,9 +132,9 @@ class _AddMedicineScreenState extends ConsumerState<AddMedicineScreen> {
               children: [
                 Text(
                   'Medicine details',
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 20),
                 TextFormField(
@@ -145,10 +144,9 @@ class _AddMedicineScreenState extends ConsumerState<AddMedicineScreen> {
                     border: OutlineInputBorder(),
                     prefixIcon: Icon(Icons.medication_rounded),
                   ),
-                  validator: (value) =>
-                      value == null || value.trim().isEmpty
-                          ? 'Please enter medicine name'
-                          : null,
+                  validator: (value) => value == null || value.trim().isEmpty
+                      ? 'Please enter medicine name'
+                      : null,
                 ),
                 const SizedBox(height: 16),
                 Row(
@@ -185,8 +183,8 @@ class _AddMedicineScreenState extends ConsumerState<AddMedicineScreen> {
                         ),
                         validator: (value) =>
                             value == null || value.trim().isEmpty
-                                ? 'Please enter unit'
-                                : null,
+                            ? 'Please enter unit'
+                            : null,
                       ),
                     ),
                   ],

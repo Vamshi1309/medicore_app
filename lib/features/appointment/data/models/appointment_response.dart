@@ -83,8 +83,7 @@ class AppointmentResponse {
       patientName: patientName ?? this.patientName,
       doctorId: doctorId ?? this.doctorId,
       doctorName: doctorName ?? this.doctorName,
-      doctorSpecialization:
-          doctorSpecialization ?? this.doctorSpecialization,
+      doctorSpecialization: doctorSpecialization ?? this.doctorSpecialization,
       createdById: createdById ?? this.createdById,
       createdByName: createdByName ?? this.createdByName,
       scheduledAt: scheduledAt ?? this.scheduledAt,
