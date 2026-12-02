@@ -3,11 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:frontend/features/receptionist/profile/presentation/screens/receptionist_profile_screen.dart';
 
 void main() {
-  testWidgets('Receptionist profile screen renders the provided profile data', (tester) async {
+  testWidgets('Receptionist profile screen renders the provided profile data', (
+    tester,
+  ) async {
     await tester.pumpWidget(
-      const MaterialApp(
-        home: ReceptionistProfileScreen(),
-      ),
+      const MaterialApp(home: ReceptionistProfileScreen()),
     );
 
     expect(find.text('Maya Thornton'), findsWidgets);

@@ -5,18 +5,18 @@ import 'package:frontend/features/labReports/data/models/lab_report_response.dar
 import 'package:frontend/features/labReports/data/repos/lab_reports_repository.dart';
 import 'package:frontend/features/labReports/providers/lab_reports_repo_provider.dart';
 
-class LabReportsNotifier extends AsyncNotifier<List<LabReportResponse>> {
-  late LabReportsRepository labReportsRepository;
+/// Lab reports of the signed-in patient. Patient screens only.
+class PatientLabReportsNotifier extends AsyncNotifier<List<LabReportResponse>> {
+  late LabReportsRepository _repository;
 
   @override
   Future<List<LabReportResponse>> build() async {
-    labReportsRepository = ref.read(labReportsRepoProvider);
+    _repository = ref.watch(labReportsRepoProvider);
 
-    final patientId = ref.read(authProvider).user!.id;
+    final patientId = ref.watch(authProvider.select((s) => s.user?.id));
+    if (patientId == null) return const [];
 
-    final response = await labReportsRepository.getLabReportsByPatientId(
-      patientId,
-    );
+    final response = await _repository.getLabReportsByPatientId(patientId);
 
     if (!response.success || response.data == null) {
       throw ApiException(message: response.message);
@@ -26,7 +26,7 @@ class LabReportsNotifier extends AsyncNotifier<List<LabReportResponse>> {
   }
 
   Future<String> getDownloadUrl(String reportId) async {
-    final response = await labReportsRepository.getDownloadUrl(reportId);
+    final response = await _repository.getDownloadUrl(reportId);
 
     if (!response.success || response.data == null) {
       throw ApiException(message: response.message);
@@ -36,7 +36,7 @@ class LabReportsNotifier extends AsyncNotifier<List<LabReportResponse>> {
   }
 }
 
-final labReportsProvider =
-    AsyncNotifierProvider<LabReportsNotifier, List<LabReportResponse>>(
-      LabReportsNotifier.new,
+final patientLabReportsProvider =
+    AsyncNotifierProvider<PatientLabReportsNotifier, List<LabReportResponse>>(
+      PatientLabReportsNotifier.new,
     );

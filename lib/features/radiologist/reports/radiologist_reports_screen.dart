@@ -8,8 +8,8 @@ import 'package:frontend/core/widgets/app_snackbar.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
 import 'package:frontend/core/widgets/status_badge.dart';
 import 'package:frontend/features/labReports/data/models/lab_report_response.dart';
-import 'package:frontend/features/labReports/providers/lab_reports_provider_annoted.dart';
-import 'package:frontend/features/labReports/providers/lab_reports_repository_provider.dart';
+import 'package:frontend/features/radiologist/providers/radiologist_lab_reports_provider.dart';
+import 'package:frontend/features/labReports/providers/lab_reports_repo_provider.dart';
 import 'package:frontend/features/radiologist/common/radiologist_format.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -57,7 +57,7 @@ class _RadiologistReportsScreenState
 
   @override
   Widget build(BuildContext context) {
-    final reportsAsync = ref.watch(myLabReportsProvider);
+    final reportsAsync = ref.watch(radiologistLabReportsProvider);
 
     return Scaffold(
       backgroundColor: _bg,
@@ -98,7 +98,7 @@ class _RadiologistReportsScreenState
                 message: error is ApiException
                     ? error.message
                     : 'Could not load reports',
-                onRetry: () => ref.invalidate(myLabReportsProvider),
+                onRetry: () => ref.invalidate(radiologistLabReportsProvider),
               ),
               data: (reports) {
                 final items = _filtered(reports);

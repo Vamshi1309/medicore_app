@@ -6,8 +6,8 @@ import 'package:frontend/core/router/app_routes.dart';
 import 'package:frontend/core/theme/app_colors.dart';
 import 'package:frontend/core/widgets/app_snackbar.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
-import 'package:frontend/features/patient/dashboard/presentation/providers/appointment_booking_provider.dart';
-import 'package:frontend/features/patient/dashboard/presentation/providers/get_all_doctors_provider.dart';
+import 'package:frontend/features/patient/providers/appointment_booking_provider.dart';
+import 'package:frontend/features/patient/providers/patient_doctors_provider.dart';
 import 'package:frontend/features/patient/dashboard/widgets/doctor_card.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -22,7 +22,7 @@ class _SelectDoctorStepState extends ConsumerState<SelectDoctorStep> {
   @override
   void initState() {
     super.initState();
-    ref.listenManual(getAllDoctorsProvider, (prev, next) {
+    ref.listenManual(patientDoctorsProvider, (prev, next) {
       next.whenOrNull(
         error: (error, _) {
           final message = error is ApiException
@@ -36,7 +36,7 @@ class _SelectDoctorStepState extends ConsumerState<SelectDoctorStep> {
 
   @override
   Widget build(BuildContext context) {
-    final asyncDoctors = ref.watch(getAllDoctorsProvider);
+    final asyncDoctors = ref.watch(patientDoctorsProvider);
     final selectedDoctorId = ref.watch(
       appointmentBookingProvider.select((s) => s.doctorId),
     );

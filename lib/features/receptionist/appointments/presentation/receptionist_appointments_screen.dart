@@ -5,7 +5,7 @@ import 'package:frontend/core/widgets/app_search_bar.dart';
 import 'package:frontend/core/widgets/error_state.dart';
 import 'package:frontend/core/widgets/status_badge.dart';
 import 'package:frontend/features/appointment/data/models/appointment_response.dart';
-import 'package:frontend/features/appointment/providers/all_appointments_provider.dart';
+import 'package:frontend/features/receptionist/providers/receptionist_appointments_provider.dart';
 import 'package:frontend/features/patient/appointments/widgets/appointment_card.dart';
 import 'package:frontend/features/receptionist/widgets/receptionist_app_card.dart';
 
@@ -14,7 +14,7 @@ class ReceptionistAppointmentsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final appointmentState = ref.watch(allAppointmentsProvider);
+    final appointmentState = ref.watch(receptionistAppointmentsProvider);
 
     return appointmentState.when(
       data: (data) {

@@ -3,7 +3,7 @@ import 'package:frontend/core/network/api_exception.dart';
 import 'package:frontend/features/auth/presentation/providers/auth_provider.dart';
 import 'package:frontend/features/radiologist/data/models/radiologist_profile_response.dart';
 import 'package:frontend/features/radiologist/data/models/update_radiologist_profile_request.dart';
-import 'package:frontend/features/radiologist/data/providers/radiologist_profile_repo_provider.dart';
+import 'package:frontend/features/radiologist/providers/radiologist_profile_repo_provider.dart';
 import 'package:frontend/features/radiologist/data/repo/radiologist_repository.dart';
 
 class RadiologistProfileNotifier

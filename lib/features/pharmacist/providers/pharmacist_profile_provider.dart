@@ -3,7 +3,7 @@ import 'package:frontend/core/network/api_exception.dart';
 import 'package:frontend/features/auth/presentation/providers/auth_provider.dart';
 import 'package:frontend/features/pharmacist/data/models/pharmacist_profile_response.dart';
 import 'package:frontend/features/pharmacist/data/models/update_pharmacist_profile_request.dart';
-import 'package:frontend/features/pharmacist/data/providers/pharmacist_profile_repo_provider.dart';
+import 'package:frontend/features/pharmacist/providers/pharmacist_profile_repo_provider.dart';
 import 'package:frontend/features/pharmacist/data/repo/pharmacist_repository.dart';
 
 class PharmacistProfileNotifier

@@ -5,7 +5,7 @@ import 'package:frontend/core/router/app_routes.dart';
 import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
 import 'package:frontend/features/auth/presentation/providers/auth_provider.dart';
-import 'package:frontend/features/pharmacist/data/providers/pharmacist_profile_provider.dart';
+import 'package:frontend/features/pharmacist/providers/pharmacist_profile_provider.dart';
 
 class PharmacistProfileScreen extends ConsumerWidget {
   const PharmacistProfileScreen({super.key});

@@ -6,7 +6,7 @@ import 'package:frontend/core/network/api_exception.dart';
 import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/widgets/app_snackbar.dart';
 import 'package:frontend/core/widgets/empty_state.dart';
-import 'package:frontend/features/prescription/providers/prescription_provider.dart';
+import 'package:frontend/features/patient/providers/patient_prescriptions_provider.dart';
 import 'package:frontend/features/patient/records/widgets/record_prescription_card.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:open_filex/open_filex.dart';
@@ -26,10 +26,10 @@ class _PrescriptionsScreenState extends ConsumerState<PrescriptionsScreen> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.invalidate(prescriptionProvider);
+      ref.invalidate(patientPrescriptionsProvider);
     });
 
-    ref.listenManual(prescriptionProvider, (prev, next) {
+    ref.listenManual(patientPrescriptionsProvider, (prev, next) {
       next.whenOrNull(
         error: (error, _) {
           final message = error is ApiException
@@ -44,11 +44,11 @@ class _PrescriptionsScreenState extends ConsumerState<PrescriptionsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final prescriptionAsync = ref.watch(prescriptionProvider);
+    final prescriptionAsync = ref.watch(patientPrescriptionsProvider);
 
     return RefreshIndicator(
       onRefresh: () async {
-        await ref.refresh(prescriptionProvider.future);
+        await ref.refresh(patientPrescriptionsProvider.future);
       },
       child: prescriptionAsync.when(
         loading: () => ListView(
@@ -124,7 +124,7 @@ class _PrescriptionsScreenState extends ConsumerState<PrescriptionsScreen> {
   Future<void> downloadAndOpenPrescription(String prescriptionId) async {
     try {
       final pdfBytes = await ref
-          .read(prescriptionProvider.notifier)
+          .read(patientPrescriptionsProvider.notifier)
           .downloadPrescriptionPdf(prescriptionId);
 
       final directory = await getTemporaryDirectory();

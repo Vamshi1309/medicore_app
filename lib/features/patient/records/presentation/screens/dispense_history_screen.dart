@@ -4,7 +4,7 @@ import 'package:frontend/core/network/api_exception.dart';
 import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/widgets/app_snackbar.dart';
 import 'package:frontend/core/widgets/empty_state.dart';
-import 'package:frontend/features/pharmacy/providers/patient_pharmacy_provider.dart';
+import 'package:frontend/features/patient/providers/patient_dispense_history_provider.dart';
 import 'package:frontend/features/patient/records/widgets/record_dispense_history_card.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -21,7 +21,7 @@ class _DispenseHistoryScreenState extends ConsumerState<DispenseHistoryScreen> {
   void initState() {
     super.initState();
 
-    ref.listenManual(patientPharmacyProvider, (prev, next) {
+    ref.listenManual(patientDispenseHistoryProvider, (prev, next) {
       next.whenOrNull(
         error: (error, _) {
           final message = error is ApiException
@@ -36,11 +36,11 @@ class _DispenseHistoryScreenState extends ConsumerState<DispenseHistoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final dispenseHistoryAsync = ref.watch(patientPharmacyProvider);
+    final dispenseHistoryAsync = ref.watch(patientDispenseHistoryProvider);
 
     return RefreshIndicator(
       onRefresh: () async {
-        await ref.refresh(patientPharmacyProvider.future);
+        await ref.refresh(patientDispenseHistoryProvider.future);
       },
       child: dispenseHistoryAsync.when(
         loading: () => ListView(

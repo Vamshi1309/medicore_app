@@ -6,9 +6,9 @@ import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/core/widgets/empty_state.dart';
 import 'package:frontend/core/widgets/error_state.dart';
 import 'package:frontend/features/auth/presentation/providers/auth_provider.dart';
-import 'package:frontend/features/inventory/providers/low_stock_medicine_provider.dart';
-import 'package:frontend/features/pharmacy/providers/pharmacist_dispence_history_provider.dart';
-import 'package:frontend/features/prescription/providers/all_prescription_provider.dart';
+import 'package:frontend/features/pharmacist/providers/pharmacist_inventory_provider.dart';
+import 'package:frontend/features/pharmacist/providers/pharmacist_dispense_provider.dart';
+import 'package:frontend/features/pharmacist/providers/pharmacist_prescriptions_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -19,19 +19,19 @@ class PharmacistDashboard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).user;
 
-    final prescriptions = ref.watch(getAllPrescriptionsProvider);
+    final prescriptions = ref.watch(pharmacistPrescriptionsProvider);
     final totalPrescriptions = prescriptions.maybeWhen(
       data: (list) => list.length,
       orElse: () => 0,
     );
 
-    final dispenseHistory = ref.watch(pharmacistDispenceHistoryProvider);
+    final dispenseHistory = ref.watch(pharmacistDispenseHistoryProvider);
     final totalDispenced = dispenseHistory.maybeWhen(
       data: (list) => list.length,
       orElse: () => 0,
     );
 
-    final lowStockMedicines = ref.watch(lowStockMedicinesProvider);
+    final lowStockMedicines = ref.watch(pharmacistLowStockProvider);
     final totalLowStock = lowStockMedicines.maybeWhen(
       data: (list) => list.length,
       orElse: () => 0,

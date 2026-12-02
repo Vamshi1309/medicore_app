@@ -179,7 +179,8 @@ void main() {
 
   test('taps from every source arrive on one stream', () async {
     when(() => messaging.getInitialMessage()).thenAnswer(
-      (_) async => RemoteMessage(data: const {'type': 'appointment', 'id': '1'}),
+      (_) async =>
+          RemoteMessage(data: const {'type': 'appointment', 'id': '1'}),
     );
     final taps = <NotificationPayload>[];
     service.taps.listen(taps.add);

@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:frontend/features/patient/records/widgets/record_prescription_card.dart';
 
 void main() {
-  testWidgets('Prescription record card renders doctor info and PDF action', (tester) async {
+  testWidgets('Prescription record card renders doctor info and PDF action', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       const MaterialApp(
         home: Scaffold(

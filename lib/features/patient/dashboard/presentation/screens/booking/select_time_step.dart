@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/router/app_routes.dart';
 import 'package:frontend/core/theme/app_colors.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
-import 'package:frontend/features/patient/dashboard/presentation/providers/appointment_booking_provider.dart';
+import 'package:frontend/features/patient/providers/appointment_booking_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 

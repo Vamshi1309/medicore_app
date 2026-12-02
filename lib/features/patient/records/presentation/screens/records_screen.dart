@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/network/api_exception.dart';
 import 'package:frontend/core/widgets/app_snackbar.dart';
-import 'package:frontend/features/labReports/providers/lab_reports_provider.dart';
-import 'package:frontend/features/prescription/providers/prescription_provider.dart';
-import 'package:frontend/features/pharmacy/providers/patient_pharmacy_provider.dart';
+import 'package:frontend/features/patient/providers/patient_lab_reports_provider.dart';
+import 'package:frontend/features/patient/providers/patient_prescriptions_provider.dart';
+import 'package:frontend/features/patient/providers/patient_dispense_history_provider.dart';
 import 'package:frontend/features/patient/records/presentation/screens/dispense_history_screen.dart';
 import 'package:frontend/features/patient/records/presentation/screens/lab_reports_screen.dart';
 import 'package:frontend/features/patient/records/presentation/screens/prescription_screen.dart';
@@ -22,7 +22,7 @@ class _RecordsScreenState extends ConsumerState<RecordsScreen> {
   void initState() {
     super.initState();
 
-    ref.listenManual(patientPharmacyProvider, (prev, next) {
+    ref.listenManual(patientDispenseHistoryProvider, (prev, next) {
       next.whenOrNull(
         error: (error, _) {
           final message = error is ApiException
@@ -34,7 +34,7 @@ class _RecordsScreenState extends ConsumerState<RecordsScreen> {
       );
     });
 
-    ref.listenManual(prescriptionProvider, (prev, next) {
+    ref.listenManual(patientPrescriptionsProvider, (prev, next) {
       next.whenOrNull(
         error: (error, _) {
           final message = error is ApiException
@@ -45,7 +45,7 @@ class _RecordsScreenState extends ConsumerState<RecordsScreen> {
         },
       );
     });
-    ref.listenManual(labReportsProvider, (prev, next) {
+    ref.listenManual(patientLabReportsProvider, (prev, next) {
       next.whenOrNull(
         error: (error, _) {
           final message = error is ApiException
@@ -60,9 +60,9 @@ class _RecordsScreenState extends ConsumerState<RecordsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final prescriptionAsync = ref.watch(prescriptionProvider);
-    final labReportsAsync = ref.watch(labReportsProvider);
-    final dispenseAsync = ref.watch(patientPharmacyProvider);
+    final prescriptionAsync = ref.watch(patientPrescriptionsProvider);
+    final labReportsAsync = ref.watch(patientLabReportsProvider);
+    final dispenseAsync = ref.watch(patientDispenseHistoryProvider);
 
     return DefaultTabController(
       length: 3,

@@ -5,8 +5,8 @@ import 'package:frontend/core/router/app_routes.dart';
 import 'package:frontend/core/widgets/app_card.dart';
 import 'package:frontend/core/widgets/app_text_field.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
-import 'package:frontend/features/patient/dashboard/presentation/providers/appointment_booking_provider.dart';
-import 'package:frontend/features/patient/dashboard/presentation/providers/get_all_doctors_provider.dart';
+import 'package:frontend/features/patient/providers/appointment_booking_provider.dart';
+import 'package:frontend/features/patient/providers/patient_doctors_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -22,7 +22,7 @@ class _NotesStepState extends ConsumerState<NotesStep> {
   @override
   Widget build(BuildContext context) {
     final bookingState = ref.watch(appointmentBookingProvider);
-    final doctorsAsync = ref.watch(getAllDoctorsProvider);
+    final doctorsAsync = ref.watch(patientDoctorsProvider);
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 14.0),

@@ -12,10 +12,10 @@ import 'package:frontend/core/widgets/app_snackbar.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
 import 'package:frontend/core/widgets/status_badge.dart';
 import 'package:frontend/features/appointment/data/models/appointment_response.dart';
-import 'package:frontend/features/appointment/providers/all_appointments_provider.dart';
+import 'package:frontend/features/radiologist/providers/radiologist_appointments_provider.dart';
 import 'package:frontend/features/labReports/data/enums/report_types_enum.dart';
 import 'package:frontend/features/labReports/data/models/create_lab_report_request.dart';
-import 'package:frontend/features/labReports/providers/lab_reports_provider_annoted.dart';
+import 'package:frontend/features/radiologist/providers/radiologist_lab_reports_provider.dart';
 import 'package:frontend/features/patient/appointments/widgets/appointment_card.dart';
 import 'package:frontend/features/radiologist/common/radiologist_format.dart';
 
@@ -104,7 +104,7 @@ class _RadiologistUploadScreenState
     setState(() => _isUploading = true);
     try {
       await ref
-          .read(createLabReportProvider.notifier)
+          .read(radiologistCreateLabReportProvider.notifier)
           .createLabReport(
             CreateLabReportRequest(
               appointmentId: appointment.appointmentId,
@@ -114,7 +114,7 @@ class _RadiologistUploadScreenState
               fileName: file.name,
             ),
           );
-      ref.invalidate(myLabReportsProvider);
+      ref.invalidate(radiologistLabReportsProvider);
       if (!mounted) return;
       setState(() => _isUploading = false);
 
@@ -152,7 +152,7 @@ class _RadiologistUploadScreenState
 
   @override
   Widget build(BuildContext context) {
-    ref.watch(createLabReportProvider);
+    ref.watch(radiologistCreateLabReportProvider);
 
     return Scaffold(
       backgroundColor: _bg,
@@ -173,7 +173,9 @@ class _RadiologistUploadScreenState
                     const _SectionTitle('Select appointment'),
                     _buildSearchField(),
                     const SizedBox(height: 8),
-                    _buildAppointmentList(ref.watch(allAppointmentsProvider)),
+                    _buildAppointmentList(
+                      ref.watch(radiologistAppointmentsProvider),
+                    ),
                     const SizedBox(height: 18),
                     const _SectionTitle('Report type'),
                     _buildTypeChips(),
@@ -287,7 +289,7 @@ class _RadiologistUploadScreenState
               style: const TextStyle(color: _textGrey, fontSize: 14),
             ),
             TextButton(
-              onPressed: () => ref.invalidate(allAppointmentsProvider),
+              onPressed: () => ref.invalidate(radiologistAppointmentsProvider),
               child: const Text('Retry'),
             ),
           ],

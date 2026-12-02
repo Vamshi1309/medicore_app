@@ -7,7 +7,7 @@ import 'package:frontend/core/widgets/primary_button.dart';
 import 'package:frontend/core/widgets/status_badge.dart';
 import 'package:frontend/features/appointment/data/models/appointment_response.dart';
 import 'package:frontend/features/appointment/data/models/update_appointment_status_model.dart';
-import 'package:frontend/features/appointment/providers/all_appointments_provider.dart';
+import 'package:frontend/features/receptionist/providers/receptionist_appointments_provider.dart';
 import 'package:frontend/features/patient/appointments/widgets/appointment_card.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -36,7 +36,7 @@ class _ReceptionistAppCardState extends ConsumerState<ReceptionistAppCard> {
       }
 
       await ref
-          .read(allAppointmentsProvider.notifier)
+          .read(receptionistAppointmentsProvider.notifier)
           .updateAppointmentStatus(status, widget.appointment.appointmentId);
     } catch (e) {
       // ignore: use_build_context_synchronously

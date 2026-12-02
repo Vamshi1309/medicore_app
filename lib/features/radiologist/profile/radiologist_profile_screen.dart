@@ -6,7 +6,7 @@ import 'package:frontend/core/router/app_routes.dart';
 import 'package:frontend/features/auth/presentation/providers/auth_provider.dart';
 import 'package:frontend/features/radiologist/common/radiologist_format.dart';
 import 'package:frontend/features/radiologist/data/models/radiologist_profile_response.dart';
-import 'package:frontend/features/radiologist/data/providers/radiologist_profile_provider.dart';
+import 'package:frontend/features/radiologist/providers/radiologist_profile_provider.dart';
 import 'package:frontend/features/widgets/profile/profile_header.dart';
 import 'package:go_router/go_router.dart';
 

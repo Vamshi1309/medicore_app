@@ -9,7 +9,7 @@ import 'package:frontend/core/widgets/error_state.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
 import 'package:frontend/core/widgets/status_badge.dart';
 import 'package:frontend/features/prescription/data/models/enums/dispence_status.dart';
-import 'package:frontend/features/prescription/providers/all_prescription_provider.dart';
+import 'package:frontend/features/pharmacist/providers/pharmacist_prescriptions_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -43,7 +43,7 @@ class _PharmacistPrescriptionScreenState
   @override
   Widget build(BuildContext context) {
     final bool showCompleted = _tabController.index == 1;
-    final prescriptions = ref.watch(getAllPrescriptionsProvider);
+    final prescriptions = ref.watch(pharmacistPrescriptionsProvider);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF1F5F9),

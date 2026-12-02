@@ -6,7 +6,7 @@ import 'package:frontend/core/widgets/app_snackbar.dart';
 import 'package:frontend/core/widgets/empty_state.dart';
 import 'package:frontend/features/patient/appointments/widgets/appointment_card.dart';
 import 'package:frontend/features/appointment/data/models/appointment_response.dart';
-import 'package:frontend/features/appointment/providers/appointment_provider.dart';
+import 'package:frontend/features/patient/providers/patient_appointments_provider.dart';
 import 'package:frontend/features/patient/widgets/app_header.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -26,7 +26,7 @@ class _AppointmentScreenState extends ConsumerState<AppointmentScreen> {
   void initState() {
     super.initState();
 
-    ref.listenManual(appointmentsProvider, (previous, next) {
+    ref.listenManual(patientAppointmentsProvider, (previous, next) {
       next.whenOrNull(
         error: (error, _) {
           final message = error is ApiException
@@ -75,15 +75,15 @@ class _AppointmentScreenState extends ConsumerState<AppointmentScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final appointmentsAsync = ref.watch(appointmentsProvider);
+    final appointmentsAsync = ref.watch(patientAppointmentsProvider);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F6F8),
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: () async {
-            ref.invalidate(appointmentsProvider);
-            await ref.read(appointmentsProvider.future);
+            ref.invalidate(patientAppointmentsProvider);
+            await ref.read(patientAppointmentsProvider.future);
           },
           child: Column(
             children: [

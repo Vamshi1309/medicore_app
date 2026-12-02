@@ -9,13 +9,13 @@ import 'package:frontend/core/widgets/error_state.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
 import 'package:frontend/core/widgets/stepper/widget/receptionist_booking_stepper.dart';
 import 'package:frontend/features/admin/data/models/patient_summary_response.dart';
-import 'package:frontend/features/appointment/providers/all_appointments_provider.dart';
+import 'package:frontend/features/receptionist/providers/receptionist_appointments_provider.dart';
 import 'package:frontend/features/doctor/dashboard/data/models/doctor_profile_response.dart';
-import 'package:frontend/features/patient/dashboard/presentation/providers/get_all_doctors_provider.dart';
+import 'package:frontend/features/receptionist/providers/receptionist_doctors_provider.dart';
 import 'package:frontend/features/receptionist/book/presentation/booking_confirmation_screen.dart';
 import 'package:frontend/features/receptionist/book/presentation/models/book_appointment_model.dart';
-import 'package:frontend/features/receptionist/book/presentation/providers/receptionist_book_appointment_provider.dart';
-import 'package:frontend/features/receptionist/book/presentation/providers/receptionist_patients_provider.dart';
+import 'package:frontend/features/receptionist/providers/receptionist_book_appointment_provider.dart';
+import 'package:frontend/features/receptionist/providers/receptionist_patients_provider.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ReceptionistBookScreen extends ConsumerStatefulWidget {
@@ -60,7 +60,7 @@ class _ReceptionistBookScreenState
   @override
   Widget build(BuildContext context) {
     final receptionistPatientsState = ref.watch(receptionistPatientsProvider);
-    final receptionistDoctorsState = ref.watch(getAllDoctorsProvider);
+    final receptionistDoctorsState = ref.watch(receptionistDoctorsProvider);
 
     if (bookingConfirmed) {
       return BookingConfirmationScreen(
@@ -631,7 +631,7 @@ class _ReceptionistBookScreenState
           .read(receptionistBookAppointmentProvider)
           .createAppointment(booking);
 
-      ref.invalidate(allAppointmentsProvider);
+      ref.invalidate(receptionistAppointmentsProvider);
 
       return true;
     } catch (e) {

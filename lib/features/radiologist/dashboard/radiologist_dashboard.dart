@@ -6,7 +6,7 @@ import 'package:frontend/core/router/app_routes.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
 import 'package:frontend/features/auth/presentation/providers/auth_provider.dart';
 import 'package:frontend/features/labReports/data/models/lab_report_response.dart';
-import 'package:frontend/features/labReports/providers/lab_reports_provider_annoted.dart';
+import 'package:frontend/features/radiologist/providers/radiologist_lab_reports_provider.dart';
 import 'package:frontend/features/radiologist/common/radiologist_format.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -17,7 +17,7 @@ class RadiologistDashboard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).user;
-    final reportsAsync = ref.watch(myLabReportsProvider);
+    final reportsAsync = ref.watch(radiologistLabReportsProvider);
     final name = user?.name.trim().isNotEmpty == true
         ? user!.name.trim()
         : 'Radiologist';
@@ -172,7 +172,8 @@ class RadiologistDashboard extends ConsumerWidget {
                         message: error is ApiException
                             ? error.message
                             : 'Could not load reports',
-                        onRetry: () => ref.invalidate(myLabReportsProvider),
+                        onRetry: () =>
+                            ref.invalidate(radiologistLabReportsProvider),
                       ),
                       data: (reports) {
                         final recent = [...reports]

@@ -8,7 +8,7 @@ import 'package:frontend/core/widgets/empty_state.dart';
 import 'package:frontend/core/widgets/error_state.dart';
 import 'package:frontend/features/appointment/data/models/appointment_response.dart';
 import 'package:frontend/features/appointment/data/models/update_appointment_status_model.dart';
-import 'package:frontend/features/appointment/providers/appointment_provider.dart';
+import 'package:frontend/features/doctor/providers/doctor_appointments_provider.dart';
 import 'package:frontend/features/doctor/appointments/widgets/doctor_appointment_card.dart';
 import 'package:frontend/features/doctor/widgets/doctor_header.dart';
 import 'package:frontend/features/patient/appointments/widgets/appointment_card.dart';
@@ -32,11 +32,7 @@ class _DoctorAppointmentScreenState
   void initState() {
     super.initState();
 
-    Future.microtask(() {
-      ref.read(appointmentsProvider.notifier).getAppointmentsByDoctorId();
-    });
-
-    ref.listenManual(appointmentsProvider, (previous, next) {
+    ref.listenManual(doctorAppointmentsProvider, (previous, next) {
       if (!mounted) return;
 
       next.whenOrNull(
@@ -134,7 +130,7 @@ class _DoctorAppointmentScreenState
 
   @override
   Widget build(BuildContext context) {
-    final appointmentState = ref.watch(appointmentsProvider);
+    final appointmentState = ref.watch(doctorAppointmentsProvider);
 
     final appointments = appointmentState.value ?? [];
 
@@ -185,9 +181,7 @@ class _DoctorAppointmentScreenState
                   subtitle:
                       "We couldn't load your appointments. Please try again.",
                   onRetry: () {
-                    ref
-                        .read(appointmentsProvider.notifier)
-                        .getAppointmentsByDoctorId();
+                    ref.invalidate(doctorAppointmentsProvider);
                   },
                 ),
               )
@@ -239,7 +233,7 @@ class _DoctorAppointmentScreenState
 
                               onConfirm: () {
                                 ref
-                                    .read(appointmentsProvider.notifier)
+                                    .read(doctorAppointmentsProvider.notifier)
                                     .updateAppointmentStatus(
                                       UpdateAppointmentStatusRequest(
                                         status: AppointmentStatus.confirmed,
@@ -250,7 +244,7 @@ class _DoctorAppointmentScreenState
 
                               onComplete: () {
                                 ref
-                                    .read(appointmentsProvider.notifier)
+                                    .read(doctorAppointmentsProvider.notifier)
                                     .updateAppointmentStatus(
                                       UpdateAppointmentStatusRequest(
                                         status: AppointmentStatus.completed,

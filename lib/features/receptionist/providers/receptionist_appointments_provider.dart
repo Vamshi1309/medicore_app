@@ -4,15 +4,22 @@ import 'package:frontend/features/appointment/data/models/appointment_response.d
 import 'package:frontend/features/appointment/data/models/update_appointment_status_model.dart';
 import 'package:frontend/features/appointment/data/repo/appointment_repository.dart';
 import 'package:frontend/features/appointment/providers/appointment_repo_provider.dart';
+import 'package:frontend/features/auth/presentation/providers/auth_provider.dart';
 
-class AllAppointmentsNotifier extends AsyncNotifier<List<AppointmentResponse>> {
-  late AppointmentRepository appointmentRepository;
+/// Every appointment in the hospital, as managed at the front desk.
+/// Receptionist screens only.
+class ReceptionistAppointmentsNotifier
+    extends AsyncNotifier<List<AppointmentResponse>> {
+  late AppointmentRepository _repository;
 
   @override
   Future<List<AppointmentResponse>> build() async {
-    appointmentRepository = ref.read(appointmentRepoProvider);
+    _repository = ref.watch(appointmentRepoProvider);
 
-    final response = await appointmentRepository.getAllAppointments();
+    final userId = ref.watch(authProvider.select((s) => s.user?.id));
+    if (userId == null) return const [];
+
+    final response = await _repository.getAllAppointments();
 
     if (!response.success || response.data == null) {
       throw ApiException(message: response.message);
@@ -26,7 +33,7 @@ class AllAppointmentsNotifier extends AsyncNotifier<List<AppointmentResponse>> {
     String appointmentId,
   ) async {
     try {
-      final response = await appointmentRepository.updateAppointmentStatus(
+      final response = await _repository.updateAppointmentStatus(
         req,
         appointmentId,
       );
@@ -37,17 +44,13 @@ class AllAppointmentsNotifier extends AsyncNotifier<List<AppointmentResponse>> {
 
       final updatedAppointment = response.data!;
 
-      final currentAppointments = state.value ?? [];
-
-      final updatedList = currentAppointments.map((appointment) {
-        if (appointment.appointmentId == appointmentId) {
-          return updatedAppointment;
-        }
-
-        return appointment;
-      }).toList();
-
-      state = AsyncData(updatedList);
+      state = AsyncData(
+        (state.value ?? []).map((appointment) {
+          return appointment.appointmentId == appointmentId
+              ? updatedAppointment
+              : appointment;
+        }).toList(),
+      );
 
       return updatedAppointment;
     } catch (error, stackTrace) {
@@ -57,7 +60,8 @@ class AllAppointmentsNotifier extends AsyncNotifier<List<AppointmentResponse>> {
   }
 }
 
-final allAppointmentsProvider =
-    AsyncNotifierProvider<AllAppointmentsNotifier, List<AppointmentResponse>>(
-      AllAppointmentsNotifier.new,
-    );
+final receptionistAppointmentsProvider =
+    AsyncNotifierProvider<
+      ReceptionistAppointmentsNotifier,
+      List<AppointmentResponse>
+    >(ReceptionistAppointmentsNotifier.new);

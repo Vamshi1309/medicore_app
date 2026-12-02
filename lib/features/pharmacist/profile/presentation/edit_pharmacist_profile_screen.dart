@@ -5,7 +5,7 @@ import 'package:frontend/core/widgets/app_snackbar.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
 import 'package:frontend/features/auth/presentation/providers/auth_provider.dart';
 import 'package:frontend/features/pharmacist/data/models/update_pharmacist_profile_request.dart';
-import 'package:frontend/features/pharmacist/data/providers/pharmacist_profile_provider.dart';
+import 'package:frontend/features/pharmacist/providers/pharmacist_profile_provider.dart';
 import 'package:frontend/features/widgets/profile/profile_header.dart';
 
 class EditPharmacistProfileScreen extends ConsumerStatefulWidget {

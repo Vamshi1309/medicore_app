@@ -9,11 +9,11 @@ import 'package:frontend/core/widgets/error_state.dart';
 import 'package:frontend/core/widgets/status_badge.dart';
 import 'package:frontend/features/appointment/data/models/appointment_response.dart';
 import 'package:frontend/features/appointment/data/models/update_appointment_status_model.dart';
-import 'package:frontend/features/appointment/providers/appointment_provider.dart';
+import 'package:frontend/features/doctor/providers/doctor_appointments_provider.dart';
 import 'package:frontend/features/auth/presentation/providers/auth_provider.dart';
 import 'package:frontend/features/doctor/profile/providers/doctor_profile_provider.dart';
 import 'package:frontend/features/patient/appointments/widgets/appointment_card.dart';
-import 'package:frontend/features/prescription/providers/prescription_provider.dart';
+import 'package:frontend/features/doctor/providers/doctor_prescriptions_provider.dart';
 import 'package:go_router/go_router.dart';
 
 class DoctorDashboard extends ConsumerStatefulWidget {
@@ -28,7 +28,7 @@ class _DoctorDashboardState extends ConsumerState<DoctorDashboard> {
   void initState() {
     super.initState();
 
-    ref.listenManual(appointmentsProvider, (prev, next) {
+    ref.listenManual(doctorAppointmentsProvider, (prev, next) {
       next.whenOrNull(
         error: (err, _) {
           final message = err.toString();
@@ -49,8 +49,8 @@ class _DoctorDashboardState extends ConsumerState<DoctorDashboard> {
 
   @override
   Widget build(BuildContext context) {
-    final appointmentsAsync = ref.watch(appointmentsProvider);
-    final prescriptionsAsync = ref.watch(prescriptionProvider);
+    final appointmentsAsync = ref.watch(doctorAppointmentsProvider);
+    final prescriptionsAsync = ref.watch(doctorPrescriptionsProvider);
 
     final appointmentCount = appointmentsAsync.value?.length ?? 0;
     final prescriptionCount = prescriptionsAsync.value?.length ?? 0;
@@ -460,7 +460,7 @@ class _DoctorDashboardState extends ConsumerState<DoctorDashboard> {
                             );
 
                             ref
-                                .read(appointmentsProvider.notifier)
+                                .read(doctorAppointmentsProvider.notifier)
                                 .updateAppointmentStatus(
                                   req,
                                   nextAppointment.appointmentId,

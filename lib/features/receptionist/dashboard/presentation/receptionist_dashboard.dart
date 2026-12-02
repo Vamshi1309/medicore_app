@@ -6,7 +6,7 @@ import 'package:frontend/core/router/app_routes.dart';
 import 'package:frontend/core/widgets/error_state.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
 import 'package:frontend/features/appointment/data/models/appointment_response.dart';
-import 'package:frontend/features/appointment/providers/all_appointments_provider.dart';
+import 'package:frontend/features/receptionist/providers/receptionist_appointments_provider.dart';
 import 'package:frontend/features/auth/presentation/providers/auth_provider.dart';
 import 'package:frontend/features/patient/appointments/widgets/appointment_card.dart';
 import 'package:frontend/features/receptionist/widgets/receptionist_app_card.dart';
@@ -24,7 +24,7 @@ class ReceptionistDashboard extends ConsumerStatefulWidget {
 class _ReceptionistDashboardState extends ConsumerState<ReceptionistDashboard> {
   @override
   Widget build(BuildContext context) {
-    final appointmentsState = ref.watch(allAppointmentsProvider);
+    final appointmentsState = ref.watch(receptionistAppointmentsProvider);
 
     return Column(
       children: [

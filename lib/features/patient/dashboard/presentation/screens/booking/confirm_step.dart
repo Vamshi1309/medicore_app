@@ -8,9 +8,9 @@ import 'package:frontend/core/widgets/empty_state.dart';
 import 'package:frontend/core/widgets/error_state.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
 import 'package:frontend/features/appointment/data/models/appointment_response.dart';
-import 'package:frontend/features/patient/dashboard/presentation/providers/appointment_booking_provider.dart';
-import 'package:frontend/features/appointment/providers/appointment_provider.dart';
-import 'package:frontend/features/patient/dashboard/presentation/providers/get_all_doctors_provider.dart';
+import 'package:frontend/features/patient/providers/appointment_booking_provider.dart';
+import 'package:frontend/features/patient/providers/patient_appointments_provider.dart';
+import 'package:frontend/features/patient/providers/patient_doctors_provider.dart';
 import 'package:frontend/features/patient/dashboard/widgets/doctor_card.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -32,7 +32,7 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
   @override
   initState() {
     super.initState();
-    ref.listenManual(appointmentsProvider, (prev, next) {
+    ref.listenManual(patientAppointmentsProvider, (prev, next) {
       if (next.error != null) {
         AppSnackBar.error(context, next.error.toString());
       }
@@ -41,9 +41,9 @@ class _ConfirmStepState extends ConsumerState<ConfirmStep> {
 
   @override
   Widget build(BuildContext context) {
-    final doctorsAsync = ref.watch(getAllDoctorsProvider);
+    final doctorsAsync = ref.watch(patientDoctorsProvider);
     final bookingState = ref.watch(appointmentBookingProvider);
-    final appointmentAsync = ref.read(appointmentsProvider.notifier);
+    final appointmentAsync = ref.read(patientAppointmentsProvider.notifier);
 
     if (uiState == ConfirmBookingUiState.success) {
       return _SuccessView(appointment: appointment!);

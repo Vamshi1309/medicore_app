@@ -5,9 +5,7 @@ import 'package:frontend/core/theme/app_text_styles.dart';
 import 'package:frontend/core/widgets/empty_state.dart';
 import 'package:frontend/core/widgets/error_state.dart';
 import 'package:frontend/features/inventory/data/models/medicine_response.dart';
-import 'package:frontend/features/inventory/providers/expired_medicine_provider.dart';
-import 'package:frontend/features/inventory/providers/inventory_provider.dart';
-import 'package:frontend/features/inventory/providers/low_stock_medicine_provider.dart';
+import 'package:frontend/features/pharmacist/providers/pharmacist_inventory_provider.dart';
 import 'package:go_router/go_router.dart';
 
 class PharmacistInventoryScreen extends ConsumerStatefulWidget {
@@ -42,9 +40,9 @@ class _PharmacistInventoryScreenState
 
   @override
   Widget build(BuildContext context) {
-    final inventoryState = ref.watch(inventoryNotifierProvider);
-    final lowStockState = ref.watch(lowStockMedicinesProvider);
-    final expiredState = ref.watch(expiredMedicinesProvider);
+    final inventoryState = ref.watch(pharmacistInventoryProvider);
+    final lowStockState = ref.watch(pharmacistLowStockProvider);
+    final expiredState = ref.watch(pharmacistExpiredMedicinesProvider);
 
     final allMedicines = inventoryState.maybeWhen(
       data: (list) => list,
@@ -73,9 +71,10 @@ class _PharmacistInventoryScreenState
 
     final activeRetry = switch (_selectedFilter) {
       'Low Stock' =>
-        () => ref.read(lowStockMedicinesProvider.notifier).refresh(),
-      'Expired' => () => ref.read(expiredMedicinesProvider.notifier).refresh(),
-      _ => () => ref.read(inventoryNotifierProvider.notifier).getAllMedicines(),
+        () => ref.read(pharmacistLowStockProvider.notifier).refresh(),
+      'Expired' =>
+        () => ref.read(pharmacistExpiredMedicinesProvider.notifier).refresh(),
+      _ => () => ref.read(pharmacistInventoryProvider.notifier).refresh(),
     };
 
     return Scaffold(

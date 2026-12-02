@@ -13,9 +13,9 @@ import 'package:frontend/core/widgets/primary_button.dart';
 import 'package:frontend/core/widgets/status_badge.dart';
 import 'package:frontend/features/patient/appointments/widgets/appointment_card.dart';
 import 'package:frontend/features/appointment/data/models/appointment_response.dart';
-import 'package:frontend/features/appointment/providers/appointment_provider.dart';
-import 'package:frontend/features/labReports/providers/lab_reports_provider.dart';
-import 'package:frontend/features/prescription/providers/prescription_provider.dart';
+import 'package:frontend/features/patient/providers/patient_appointments_provider.dart';
+import 'package:frontend/features/patient/providers/patient_lab_reports_provider.dart';
+import 'package:frontend/features/patient/providers/patient_prescriptions_provider.dart';
 import 'package:frontend/features/patient/dashboard/widgets/custom_app_bar.dart';
 import 'package:frontend/features/auth/presentation/providers/auth_provider.dart';
 import 'package:frontend/features/patient/dashboard/widgets/dashboard_card.dart';
@@ -35,7 +35,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.invalidate(prescriptionProvider);
+      ref.invalidate(patientPrescriptionsProvider);
     });
 
     ref.listenManual(authProvider, (prev, next) {
@@ -48,7 +48,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       }
     });
 
-    ref.listenManual(appointmentsProvider, (previous, next) {
+    ref.listenManual(patientAppointmentsProvider, (previous, next) {
       next.whenOrNull(
         error: (error, _) {
           final message = error is ApiException
@@ -60,7 +60,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       );
     });
 
-    ref.listenManual(prescriptionProvider, (previous, next) {
+    ref.listenManual(patientPrescriptionsProvider, (previous, next) {
       next.whenOrNull(
         error: (error, _) {
           final message = error is ApiException
@@ -72,7 +72,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       );
     });
 
-    ref.listenManual(labReportsProvider, (previous, next) {
+    ref.listenManual(patientLabReportsProvider, (previous, next) {
       next.whenOrNull(
         error: (error, _) {
           final message = error is ApiException
@@ -87,9 +87,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final appointmentsAsync = ref.watch(appointmentsProvider);
-    final prescriptionsAsync = ref.watch(prescriptionProvider);
-    final labReportsAsync = ref.watch(labReportsProvider);
+    final appointmentsAsync = ref.watch(patientAppointmentsProvider);
+    final prescriptionsAsync = ref.watch(patientPrescriptionsProvider);
+    final labReportsAsync = ref.watch(patientLabReportsProvider);
 
     final upcomingAppointments = appointmentsAsync.whenData((list) {
       final upcoming = list
@@ -126,9 +126,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       body: RefreshIndicator(
         onRefresh: () async {
           await Future.wait([
-            ref.refresh(appointmentsProvider.future),
-            ref.refresh(prescriptionProvider.future),
-            ref.refresh(labReportsProvider.future),
+            ref.refresh(patientAppointmentsProvider.future),
+            ref.refresh(patientPrescriptionsProvider.future),
+            ref.refresh(patientLabReportsProvider.future),
           ]);
         },
         child: SingleChildScrollView(

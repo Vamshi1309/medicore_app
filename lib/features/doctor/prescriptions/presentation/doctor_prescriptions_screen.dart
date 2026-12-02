@@ -8,7 +8,7 @@ import 'package:frontend/core/widgets/app_snackbar.dart';
 import 'package:frontend/core/widgets/error_state.dart';
 import 'package:frontend/features/doctor/prescriptions/widgets/doctor_prescription_card.dart';
 import 'package:frontend/features/doctor/widgets/doctor_header.dart';
-import 'package:frontend/features/prescription/providers/prescription_provider.dart';
+import 'package:frontend/features/doctor/providers/doctor_prescriptions_provider.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -27,11 +27,7 @@ class _DoctorsAppointmentsScreenState
   void initState() {
     super.initState();
 
-    Future.microtask(() {
-      ref.read(prescriptionProvider.notifier).getPrescriptionByDoctorId();
-    });
-
-    ref.listenManual(prescriptionProvider, (prev, next) {
+    ref.listenManual(doctorPrescriptionsProvider, (prev, next) {
       if (!mounted) return;
 
       next.whenOrNull(
@@ -48,7 +44,7 @@ class _DoctorsAppointmentsScreenState
 
   @override
   Widget build(BuildContext context) {
-    final asyncPrescription = ref.watch(prescriptionProvider);
+    final asyncPrescription = ref.watch(doctorPrescriptionsProvider);
 
     return SafeArea(
       child: Scaffold(
@@ -115,7 +111,7 @@ class _DoctorsAppointmentsScreenState
   Future<void> downloadAndOpenPrescription(String prescriptionId) async {
     try {
       final pdfBytes = await ref
-          .read(prescriptionProvider.notifier)
+          .read(doctorPrescriptionsProvider.notifier)
           .downloadPrescriptionPdf(prescriptionId);
 
       final directory = await getTemporaryDirectory();

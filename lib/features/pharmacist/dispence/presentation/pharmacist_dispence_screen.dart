@@ -6,13 +6,11 @@ import 'package:frontend/core/widgets/status_badge.dart';
 import 'package:frontend/core/utils/formatters.dart';
 import 'package:frontend/features/pharmacy/data/models/dispense_item_request.dart';
 import 'package:frontend/features/pharmacy/data/models/dispense_medicine_request.dart';
-import 'package:frontend/features/pharmacy/providers/dispense_medicine_provider.dart';
-import 'package:frontend/features/pharmacy/providers/pharmacist_dispence_history_provider.dart';
+import 'package:frontend/features/pharmacist/providers/pharmacist_dispense_provider.dart';
 import 'package:frontend/features/prescription/data/models/enums/dispence_status.dart';
 import 'package:frontend/features/prescription/data/models/prescription_item_response.dart';
 import 'package:frontend/features/prescription/data/models/prescription_response.dart';
-import 'package:frontend/features/prescription/providers/all_prescription_provider.dart';
-import 'package:frontend/features/prescription/providers/prescription_by_id_provider.dart';
+import 'package:frontend/features/pharmacist/providers/pharmacist_prescriptions_provider.dart';
 
 class PharmacistDispenceScreen extends ConsumerStatefulWidget {
   final String prescriptionId;
@@ -77,7 +75,7 @@ class _PharmacistDispenceScreenState
       );
 
       await ref
-          .read(dispenseMedicineProvider.notifier)
+          .read(pharmacistDispenseProvider.notifier)
           .dispenseMedicine(request);
 
       if (!mounted) return;
@@ -86,8 +84,8 @@ class _PharmacistDispenceScreenState
         _isCompleted = true;
       });
 
-      ref.invalidate(pharmacistDispenceHistoryProvider);
-      ref.invalidate(getAllPrescriptionsProvider);
+      ref.invalidate(pharmacistDispenseHistoryProvider);
+      ref.invalidate(pharmacistPrescriptionsProvider);
     } catch (e) {
       if (!mounted) return;
 
@@ -104,7 +102,7 @@ class _PharmacistDispenceScreenState
   }
 
   Widget _buildReviewScreen(PrescriptionResponse prescription) {
-    final isDispensing = ref.watch(dispenseMedicineProvider).isLoading;
+    final isDispensing = ref.watch(pharmacistDispenseProvider).isLoading;
     return Scaffold(
       backgroundColor: const Color(0xFFF1F5F9),
       body: SafeArea(
@@ -950,7 +948,7 @@ class _PharmacistDispenceScreenState
   @override
   Widget build(BuildContext context) {
     final prescriptionAsync = ref.watch(
-      prescriptionByIdProvider(widget.prescriptionId),
+      pharmacistPrescriptionByIdProvider(widget.prescriptionId),
     );
 
     return prescriptionAsync.when(

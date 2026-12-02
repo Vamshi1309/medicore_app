@@ -5,7 +5,7 @@ import 'package:frontend/features/auth/domain/entities/user.dart';
 import 'package:frontend/features/auth/presentation/providers/auth_provider.dart';
 import 'package:frontend/features/auth/presentation/providers/auth_state.dart';
 import 'package:frontend/features/labReports/data/models/lab_report_response.dart';
-import 'package:frontend/features/labReports/providers/lab_reports_provider_annoted.dart';
+import 'package:frontend/features/radiologist/providers/radiologist_lab_reports_provider.dart';
 import 'package:frontend/features/radiologist/dashboard/radiologist_dashboard.dart';
 import 'package:frontend/shared/enums/user_role.dart';
 
@@ -17,7 +17,7 @@ void main() {
       ProviderScope(
         overrides: [
           authProvider.overrideWith(_TestAuthNotifier.new),
-          myLabReportsProvider.overrideWith(
+          radiologistLabReportsProvider.overrideWith(
             (ref) async => [
               LabReportResponse(
                 reportId: 'r1',

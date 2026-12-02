@@ -6,13 +6,13 @@ import 'package:frontend/core/widgets/app_snackbar.dart';
 import 'package:frontend/core/widgets/app_text_field.dart';
 import 'package:frontend/core/widgets/primary_button.dart';
 import 'package:frontend/features/inventory/data/models/medicine_response.dart';
-import 'package:frontend/features/inventory/providers/inventory_provider.dart';
+import 'package:frontend/features/doctor/providers/doctor_medicines_provider.dart';
 import 'package:frontend/features/prescription/data/models/create_prescription_request.dart';
 import 'package:frontend/features/prescription/data/models/medicine_frequency.dart';
 import 'package:frontend/features/prescription/data/models/prescription_item_request.dart';
 import 'package:frontend/features/prescription/data/models/prescription_response.dart';
 import 'package:frontend/features/prescription/data/models/update_prescription_request.dart';
-import 'package:frontend/features/prescription/providers/prescription_provider.dart';
+import 'package:frontend/features/doctor/providers/doctor_prescriptions_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -542,9 +542,7 @@ class _WritePrescriptionScreenState
 
   Future<void> _loadMedicinesList() async {
     try {
-      final medicines = await ref
-          .read(inventoryNotifierProvider.notifier)
-          .getAllMedicines();
+      final medicines = await ref.refresh(doctorMedicinesProvider.future);
 
       if (!mounted) return;
 
@@ -574,7 +572,7 @@ class _WritePrescriptionScreenState
   Future<void> _loadPrescription() async {
     try {
       final prescription = await ref
-          .read(prescriptionProvider.notifier)
+          .read(doctorPrescriptionsProvider.notifier)
           .getPrescriptionByAppointmentId(widget.appointmentId);
 
       if (!mounted) return;
@@ -724,7 +722,7 @@ class _WritePrescriptionScreenState
           ? null
           : doctorNotesController.text.trim();
 
-      final notifier = ref.read(prescriptionProvider.notifier);
+      final notifier = ref.read(doctorPrescriptionsProvider.notifier);
 
       if (prescriptionId == null) {
         // CREATE

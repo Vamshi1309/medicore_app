@@ -4,10 +4,7 @@ import 'package:frontend/core/network/api_exception.dart';
 import 'package:frontend/core/widgets/app_snackbar.dart';
 import 'package:frontend/core/widgets/error_state.dart';
 import 'package:frontend/features/inventory/data/models/add_medicine_request.dart';
-import 'package:frontend/features/inventory/providers/add_medicine_provider.dart';
-import 'package:frontend/features/inventory/providers/expired_medicine_provider.dart';
-import 'package:frontend/features/inventory/providers/inventory_provider.dart';
-import 'package:frontend/features/inventory/providers/low_stock_medicine_provider.dart';
+import 'package:frontend/features/pharmacist/providers/pharmacist_inventory_provider.dart';
 import 'package:go_router/go_router.dart';
 
 class AddMedicineScreen extends ConsumerStatefulWidget {
@@ -86,7 +83,7 @@ class _AddMedicineScreenState extends ConsumerState<AddMedicineScreen> {
 
     try {
       await ref
-          .read(addMedicineProvider.notifier)
+          .read(pharmacistAddMedicineProvider.notifier)
           .addMedicine(
             AddMedicineRequest(
               medicineName: name,
@@ -99,9 +96,9 @@ class _AddMedicineScreenState extends ConsumerState<AddMedicineScreen> {
 
       if (!mounted) return;
 
-      ref.invalidate(inventoryNotifierProvider);
-      ref.invalidate(lowStockMedicinesProvider);
-      ref.invalidate(expiredMedicinesProvider);
+      ref.invalidate(pharmacistInventoryProvider);
+      ref.invalidate(pharmacistLowStockProvider);
+      ref.invalidate(pharmacistExpiredMedicinesProvider);
 
       AppSnackBar.success(context, 'Medicine added successfully');
       context.pop();
@@ -118,7 +115,7 @@ class _AddMedicineScreenState extends ConsumerState<AddMedicineScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final addState = ref.watch(addMedicineProvider);
+    final addState = ref.watch(pharmacistAddMedicineProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Add medicine'), centerTitle: true),
