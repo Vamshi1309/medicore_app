@@ -14,8 +14,13 @@ void main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
-  runApp(const ProviderScope(child: MyApp()));
+  // Riverpod 3 retries failed providers automatically (up to 10 times with
+  // growing delays), which kept screens spinning on errors like a 404. Fail
+  // fast instead: screens show their error state with a "Try again" button.
+  runApp(ProviderScope(retry: _noRetry, child: const MyApp()));
 }
+
+Duration? _noRetry(int retryCount, Object error) => null;
 
 class MyApp extends ConsumerWidget {
   const MyApp({super.key});

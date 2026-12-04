@@ -2,8 +2,13 @@ class ApiConstants {
   ApiConstants._();
 
   //baseUrl endpoint
-  // static const String baseUrl = "http://localhost:8080/api";
-  static const String baseUrl = "http://16.113.33.159:8080/api";
+  // Defaults to the live server. For a local backend on a USB/Wi-Fi phone:
+  //   adb reverse tcp:8080 tcp:8080
+  //   flutter run --dart-define=API_BASE_URL=http://localhost:8080/api
+  static const String baseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: "http://16.113.33.159:8080/api",
+  );
 
   //auth endpoints
   static const String patientLogin = "/auth/login";

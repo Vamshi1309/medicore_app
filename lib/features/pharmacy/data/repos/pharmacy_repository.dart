@@ -11,6 +11,13 @@ class PharmacyRepository {
 
   const PharmacyRepository({required this.apiClient});
 
+  /// "No history yet" is an empty list, not an error. Older backends answer
+  /// that case with 404 "No dispense history found ...", so map it to [].
+  static ApiResponse<List<DispenseResponse>> _emptyHistory() =>
+      const ApiResponse(success: true, message: 'No dispense history', data: []);
+
+  static bool _isNotFound(DioException e) => e.response?.statusCode == 404;
+
   Future<ApiResponse<List<DispenseResponse>>> getDispenseHistoryByPatientId(
     String patientId,
   ) async {
@@ -26,6 +33,8 @@ class PharmacyRepository {
             .toList(),
       );
     } on DioException catch (e) {
+      if (_isNotFound(e)) return _emptyHistory();
+
       // If backend returned an ApiResponse with a message
       if (e.response?.data != null) {
         final data = e.response!.data;
@@ -57,6 +66,8 @@ class PharmacyRepository {
             .toList(),
       );
     } on DioException catch (e) {
+      if (_isNotFound(e)) return _emptyHistory();
+
       if (e.response?.data != null) {
         final data = e.response!.data;
 

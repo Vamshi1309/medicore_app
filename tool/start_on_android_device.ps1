@@ -10,9 +10,13 @@
 #   flutter attach --debug-url http://127.0.0.1:8181/
 # In VS Code: pick the "Flutter (Android, fixed VM port)" launch configuration.
 
+#
+# Local backend: -ApiBaseUrl http://localhost:8080/api (also sets up `adb reverse` for port 8080).
+
 param(
     [int]$Port = 8181,
-    [switch]$SkipBuild
+    [switch]$SkipBuild,
+    [string]$ApiBaseUrl
 )
 
 $ErrorActionPreference = 'Stop'
@@ -26,8 +30,15 @@ if ($devices.Count -gt 1) { throw "More than one device connected: $($devices -j
 $serial = $devices[0]
 Write-Host "Device: $serial"
 
+if ($ApiBaseUrl -match '^https?://localhost:(\d+)') {
+    adb -s $serial reverse "tcp:$($Matches[1])" "tcp:$($Matches[1])" | Out-Null
+    Write-Host "adb reverse tcp:$($Matches[1]) -> this PC"
+}
+
 if (-not $SkipBuild) {
-    flutter build apk --debug
+    $buildArgs = @('build', 'apk', '--debug')
+    if ($ApiBaseUrl) { $buildArgs += "--dart-define=API_BASE_URL=$ApiBaseUrl"; Write-Host "API base URL: $ApiBaseUrl" }
+    flutter @buildArgs
     if ($LASTEXITCODE -ne 0) { throw 'flutter build apk --debug failed' }
     adb -s $serial install -r -t build/app/outputs/flutter-apk/app-debug.apk
     if ($LASTEXITCODE -ne 0) { throw 'adb install failed' }

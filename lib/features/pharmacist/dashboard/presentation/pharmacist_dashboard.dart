@@ -214,8 +214,10 @@ class PharmacistDashboard extends ConsumerWidget {
                           loading: () =>
                               const Center(child: CircularProgressIndicator()),
                           error: (error, stackTrace) => ErrorState(
-                            title: "Error",
+                            title: "Couldn't load low stock",
                             subtitle: error.toString(),
+                            onRetry: () =>
+                                ref.invalidate(pharmacistLowStockProvider),
                           ),
                         ),
                         const SizedBox(height: 22),
@@ -242,15 +244,19 @@ class PharmacistDashboard extends ConsumerWidget {
                           loading: () =>
                               const Center(child: CircularProgressIndicator()),
                           error: (error, stackTrace) => ErrorState(
-                            title: "Error",
+                            title: "Couldn't load dispenses",
                             subtitle: error.toString(),
+                            onRetry: () => ref.invalidate(
+                              pharmacistDispenseHistoryProvider,
+                            ),
                           ),
                           data: (list) {
                             if (list.isEmpty) {
                               return const EmptyState(
                                 icon: LucideIcons.fileText,
-                                title: "Empty",
-                                subtitle: "No prescriptions Found.",
+                                title: "No dispenses yet",
+                                subtitle:
+                                    "Medicines you dispense will show up here.",
                               );
                             }
 
